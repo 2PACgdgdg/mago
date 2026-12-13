@@ -15,7 +15,9 @@ export function readAdminCredential(file = process.env.MAGO_ADMIN_CREDENTIAL_FIL
     typeof parsed.user === 'string' &&
     /^[0-9a-f]{64}$/.test(parsed.user) &&
     typeof parsed.password === 'string' &&
-    /^scrypt\$\d+\$\d+\$\d+\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+$/.test(parsed.password);
+    /^scrypt\$\d+\$\d+\$\d+\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+$/.test(parsed.password) &&
+    (parsed.owner === undefined || typeof parsed.owner === 'boolean');
   if (!ok) throw new Error(`${file} está num formato inesperado. Rode "npm run admin:definir" de novo.`);
-  return { v: 1, user: parsed.user, password: parsed.password };
+  // owner: instalador PESSOAL do dono (a primeira conta criada nele já é administradora, sem senha)
+  return { v: 1, user: parsed.user, password: parsed.password, ...(parsed.owner ? { owner: true } : {}) };
 }

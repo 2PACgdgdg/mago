@@ -25,6 +25,7 @@ import { Profile } from './pages/app/Profile';
 import { Report } from './pages/app/Report';
 import { Recommendations } from './pages/app/Recommendations';
 import { Settings } from './pages/app/Settings';
+import { Privileges } from './pages/app/Privileges';
 import { Tutorial } from './pages/app/Tutorial';
 import { Tutorials } from './pages/app/Tutorials';
 import { Onboarding } from './pages/onboarding/Onboarding';
@@ -108,6 +109,7 @@ export function App() {
             <Route path="tutoriais/:id" element={<Tutorial />} />
             <Route path="cuidados" element={<Care />} />
             <Route path="configuracoes" element={<Settings />} />
+            <Route path="privilegios" element={<Privileges />} />
             <Route path="*" element={<Navigate to="/app" replace />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

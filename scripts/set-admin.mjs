@@ -5,7 +5,7 @@
 // Depois, se você quiser, o script gera o instalador novo e o instala por cima (só para o seu usuário do Windows).
 import { createHash, randomBytes, scrypt } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
@@ -58,9 +58,9 @@ async function main() {
 
   let user = '';
   for (;;) {
-    user = (await ask('Usuário de administrador (3 a 32 letras minúsculas, números, ponto, hífen ou _): ')).trim().toLowerCase();
+    user = (await ask('Usuário de administrador, por exemplo dono (aparece na tela; NÃO é a senha): ')).trim().toLowerCase();
     if (/^[a-z0-9][a-z0-9._-]{2,31}$/.test(user) && !user.includes('@')) break;
-    console.log('Usuário inválido. Exemplo: dono ou mago.admin (não use o seu e-mail).');
+    console.log('Usuário inválido: use de 3 a 32 letras minúsculas, números, ponto, hífen ou _ (ex.: dono). Não use o seu e-mail nem a senha.');
   }
   let password = '';
   for (;;) {
@@ -78,7 +78,9 @@ async function main() {
   const credential = {
     v: 1,
     user: createHash('sha256').update(`mago-admin:${user}`, 'utf8').digest('hex'),
-    password: await hashPassword(password)
+    password: await hashPassword(password),
+    // instalador PESSOAL: a primeira conta criada nele já nasce com todos os privilégios, sem senha
+    owner: true
   };
   password = '';
   writeFileSync(ADMIN_CREDENTIAL_FILE, JSON.stringify(credential, null, 2) + '\n', 'utf8');
@@ -89,20 +91,22 @@ async function main() {
     console.log('Ok. O acesso entra no próximo "npm run dist".');
     return;
   }
-  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const dist = spawnSync(npm, ['run', 'dist'], { cwd: root, stdio: 'inherit', shell: true });
+  // um comando só (sem lista de argumentos): o Node não avisa de argumentos concatenados no shell
+  const dist = spawnSync('npm run dist', { cwd: root, stdio: 'inherit', shell: true });
   if (dist.status !== 0) {
     console.log('O build falhou; nada foi instalado.');
     process.exit(1);
   }
-  const setup = readdirSync(path.join(root, 'release')).find((f) => /^Mago-Setup-.*\.exe$/.test(f));
-  if (!setup) {
+  // o instalador DESTA versão (a pasta release pode ter instaladores de versões anteriores)
+  const { version } = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const setup = `Mago-Setup-${version}.exe`;
+  if (!existsSync(path.join(root, 'release', setup))) {
     console.log('Não achei o instalador em release\\.');
     process.exit(1);
   }
   console.log(`\nInstalando ${setup} (só para o seu usuário)…`);
   const inst = spawnSync(path.join(root, 'release', setup), ['/S', '/currentuser'], { stdio: 'inherit' });
-  console.log(inst.status === 0 ? 'Instalado. Abra o Mago, vá em Configurações > Acesso de administrador e digite o usuário e a senha.' : 'O instalador terminou com erro.');
+  console.log(inst.status === 0 ? 'Instalado. Abra o Mago: a sua conta (a primeira deste PC) já tem todos os privilégios. Veja na aba Privilégios.' : 'O instalador terminou com erro.');
 }
 
 main().catch((error) => {

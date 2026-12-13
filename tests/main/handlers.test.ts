@@ -180,10 +180,11 @@ beforeEach(() => {
     openLink: vi.fn<InstallMediaApi['openLink']>(async () => ({ ok: true, data: { opened: true } }))
   };
   admin = {
-    status: vi.fn<AdminApi['status']>(() => ({ configured: true, active: adminActive, since: adminActive ? 1 : null })),
+    status: vi.fn<AdminApi['status']>(() => ({ configured: true, active: adminActive, since: adminActive ? 1 : null, owner: false, via: adminActive ? 'password' : null })),
     isAdmin: vi.fn<AdminApi['isAdmin']>(() => adminActive),
-    unlock: vi.fn<AdminApi['unlock']>(async () => ({ ok: true, data: { configured: true, active: true, since: 1 } })),
-    lock: vi.fn<AdminApi['lock']>(() => ({ configured: true, active: false, since: null }))
+    unlock: vi.fn<AdminApi['unlock']>(async () => ({ ok: true, data: { configured: true, active: true, since: 1, owner: false, via: 'password' } })),
+    lock: vi.fn<AdminApi['lock']>(() => ({ configured: true, active: false, since: null, owner: false, via: null })),
+    ownerOn: vi.fn<AdminApi['ownerOn']>(() => ({ ok: true, data: { configured: true, active: true, since: 1, owner: true, via: 'owner' } }))
   };
   handlers = createHandlers({
     admin,

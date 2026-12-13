@@ -16,7 +16,7 @@ describe('acesso de administrador', () => {
   it('sem credencial no build: não configurado, nunca ativo, e o desbloqueio é recusado', async () => {
     const db = openDatabase(':memory:');
     const a = new AdminAccess(db, null, { params: FAST });
-    expect(a.status('u1')).toEqual({ configured: false, active: false, since: null });
+    expect(a.status('u1')).toEqual({ configured: false, active: false, since: null, owner: false, via: null });
     expect((await a.unlock('u1', { user: 'dono', password: 'x' })).ok).toBe(false);
   });
 
@@ -57,5 +57,44 @@ describe('acesso de administrador', () => {
     expect(isAdminCredential({ v: 1, user: 'a'.repeat(64), password: 'scrypt$1$2$3$x$y' })).toBe(true);
     expect(isAdminCredential({ v: 1, user: 'dono', password: 'scrypt$...' })).toBe(false);
     expect(isAdminCredential(null)).toBe(false);
+  });
+});
+
+describe('conta do dono (instalador pessoal)', () => {
+  async function ownerSetup() {
+    const db = openDatabase(':memory:');
+    db.prepare(`INSERT INTO users (id, email, display_name, password_hash, recovery_hash, created_at) VALUES ('dono','dono@exemplo.com','Dono','x','y',100)`).run();
+    db.prepare(`INSERT INTO users (id, email, display_name, password_hash, recovery_hash, created_at) VALUES ('visita','visita@exemplo.com','Visita','x','y',200)`).run();
+    const cred: AdminCredential = { v: 1, user: adminUserHash('dono'), password: await hashSecret('uma senha longa do dono', FAST), owner: true };
+    return { db, access: new AdminAccess(db, cred, { params: FAST, now: () => 1_000 }) };
+  }
+
+  it('a primeira conta criada já tem todos os privilégios, sem senha; as outras não', async () => {
+    const { access } = await ownerSetup();
+    expect(access.status('dono')).toEqual({ configured: true, active: true, since: 100, owner: true, via: 'owner' });
+    expect(access.status('visita')).toMatchObject({ active: false, owner: false, via: null });
+    expect(access.isAdmin('visita')).toBe(false);
+  });
+
+  it('o dono desliga e religa sem senha; outra conta não usa o "religar"', async () => {
+    const { access } = await ownerSetup();
+    expect(access.lock('dono')).toMatchObject({ active: false, owner: true });
+    expect(access.isAdmin('dono')).toBe(false);
+    expect(access.ownerOn('dono')).toMatchObject({ ok: true, data: { active: true, via: 'owner' } });
+    expect(access.ownerOn('visita').ok).toBe(false);
+  });
+
+  it('sem a marca de instalador pessoal, ninguém vira administrador sozinho (é preciso a senha)', async () => {
+    const { db } = await ownerSetup();
+    const cred: AdminCredential = { v: 1, user: adminUserHash('dono'), password: await hashSecret('uma senha longa do dono', FAST) };
+    const access = new AdminAccess(db, cred, { params: FAST });
+    expect(access.isAdmin('dono')).toBe(false);
+    expect((await access.unlock('visita', { user: 'dono', password: 'uma senha longa do dono' })).ok).toBe(true);
+    expect(access.status('visita')).toMatchObject({ active: true, via: 'password' });
+  });
+
+  it('a credencial com a marca "owner" tem o formato aceito; outros tipos na marca, não', () => {
+    expect(isAdminCredential({ v: 1, user: 'a'.repeat(64), password: 'scrypt$1$2$3$x$y', owner: true })).toBe(true);
+    expect(isAdminCredential({ v: 1, user: 'a'.repeat(64), password: 'scrypt$1$2$3$x$y', owner: 'sim' })).toBe(false);
   });
 });

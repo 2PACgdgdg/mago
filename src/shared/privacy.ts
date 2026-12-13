@@ -205,7 +205,7 @@ export const DATA_INVENTORY: readonly DataItem[] = [
     label: 'Acesso de administrador (só no app do dono)',
     purpose: 'Lembrar que esta conta, neste PC, liberou a receita exata do Mago Tweaks no Modo Extremo.',
     protection:
-      'Banco local, vinculado à sua conta e apagado com ela. Guarda só uma marca da credencial e a data, nunca o usuário nem a senha de administrador. A credencial (hash scrypt) vai dentro do app só quando quem gera o instalador a define; as versões publicadas no GitHub não têm acesso de administrador.',
+      'Banco local, vinculado à sua conta e apagado com ela. Guarda só uma marca da credencial e a data (ou, na conta do dono, se ele desligou o próprio acesso), nunca o usuário nem a senha de administrador. A credencial (hash scrypt) vai dentro do app só no instalador pessoal de quem a define, e nele a primeira conta criada já é a do dono; as versões publicadas no GitHub não têm acesso de administrador.',
     active: true
   },
   {

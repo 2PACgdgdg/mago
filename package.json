@@ -30,6 +30,7 @@
     "pack": "npm run build && electron-builder --dir",
     "dist": "npm run build && electron-builder",
     "e2e:packaged": "node scripts/e2e-packaged.mjs",
+    "e2e:dono": "node scripts/e2e-owner.mjs",
     "verify:installer": "node scripts/verify-installer.mjs",
     "admin:definir": "node scripts/set-admin.mjs"
   },

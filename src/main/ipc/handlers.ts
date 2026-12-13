@@ -466,6 +466,8 @@ export function createHandlers(deps: HandlerDeps): Handlers {
 
     'admin:lock': authed('admin:lock', async (_payload, userId) => ok(admin.lock(userId))),
 
+    'admin:owner-on': authed('admin:owner-on', async (_payload, userId) => admin.ownerOn(userId)),
+
     // Modo Jogo: só ids do catálogo fixo; nada de administrador (só processos da sessão de quem usa o PC).
     'boost:scan': authed('boost:scan', async () => boost.scan()),
 

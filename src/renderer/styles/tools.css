@@ -325,3 +325,32 @@
 .link-btn:hover {
   color: var(--accent-hi);
 }
+
+/* Privilégios: o que a conta pode fazer, um por linha, com o estado à direita. */
+.priv-head {
+  margin: 0;
+  line-height: 1.6;
+}
+.priv-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.priv-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.priv-name {
+  color: var(--text);
+  font-weight: 600;
+}
+.priv-what {
+  grid-column: 1 / -1;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}

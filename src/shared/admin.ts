@@ -15,6 +15,13 @@ export interface AdminStatus {
   active: boolean;
   /** Quando foi liberado nesta conta. */
   since: number | null;
+  /**
+   * A conta do dono: no instalador pessoal (gerado com `npm run admin:definir`), a primeira conta criada já nasce com todos os
+   * privilégios, sem senha. Ela liga e desliga o acesso sem senha. As outras contas liberam com o usuário e a senha.
+   */
+  owner: boolean;
+  /** Como o acesso foi liberado: pela conta do dono, por usuário e senha, ou não está liberado. */
+  via: 'owner' | 'password' | null;
 }
 
 export const ADMIN_USER_RE = /^[a-z0-9][a-z0-9._-]{2,31}$/;

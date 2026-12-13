@@ -192,6 +192,8 @@ export interface IpcContract {
   'admin:status': { req: void; res: AdminStatus };
   'admin:unlock': { req: AdminUnlockInput; res: AdminStatus };
   'admin:lock': { req: void; res: AdminStatus };
+  /** A conta do dono (instalador pessoal) religa o próprio acesso, sem senha. */
+  'admin:owner-on': { req: void; res: AdminStatus };
 
   /* Modo Jogo: fecha navegadores e apps que pesam, menos os de conversa (catálogo fixo em shared/game-boost.ts). */
   /** O que do catálogo está aberto agora. Somente leitura. */
@@ -320,6 +322,7 @@ export const IPC_CHANNELS = [
   'admin:status',
   'admin:unlock',
   'admin:lock',
+  'admin:owner-on',
   'boost:scan',
   'boost:close',
   'boost:reopen',

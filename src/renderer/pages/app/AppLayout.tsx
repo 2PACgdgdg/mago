@@ -95,6 +95,28 @@ function NavItemContent({ item, active }: { item: NavItem; active: boolean }) {
   );
 }
 
+/** Item do menu que só aparece para quem é administrador neste PC. */
+const PRIVILEGES_ITEM: NavItem = { to: '/app/privilegios', label: 'Privilégios', icon: 'chave' };
+
+/** A conta é administradora? Relê a cada troca de página e quando o acesso muda (evento "mago:admin"). */
+function useAdmin(pathname: string): boolean {
+  const [admin, setAdmin] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    const load = () =>
+      void call('admin:status').then((result) => {
+        if (alive && result.ok) setAdmin(result.data.active);
+      });
+    load();
+    window.addEventListener('mago:admin', load);
+    return () => {
+      alive = false;
+      window.removeEventListener('mago:admin', load);
+    };
+  }, [pathname]);
+  return admin;
+}
+
 /** O perfil escolhido é o de Jogos? Relê a cada troca de página e quando a pessoa grava o perfil (evento "mago:prefs"). */
 function useGamingProfile(pathname: string): boolean {
   const [gaming, setGaming] = useState(false);
@@ -170,6 +192,7 @@ function SidebarUser() {
 export function AppLayout() {
   const { pathname } = useLocation();
   const gaming = useGamingProfile(pathname);
+  const admin = useAdmin(pathname);
   const main = useRef<HTMLElement>(null);
 
   // O contêiner de rolagem é o mesmo para todas as páginas: ao trocar de página, volta ao topo.
@@ -198,6 +221,11 @@ export function AppLayout() {
               <NavLink to={HOME_ITEM.to} end={HOME_ITEM.end} className="nav-link" data-testid="nav-home">
                 {({ isActive }) => <NavItemContent item={HOME_ITEM} active={isActive} />}
               </NavLink>
+              {admin ? (
+                <NavLink to={PRIVILEGES_ITEM.to} className="nav-link" data-testid="nav-privileges">
+                  {({ isActive }) => <NavItemContent item={PRIVILEGES_ITEM} active={isActive} />}
+                </NavLink>
+              ) : null}
             </div>
             {NAV.map((section) => (
               <div className="nav-group" key={section.group}>

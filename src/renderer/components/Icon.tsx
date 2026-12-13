@@ -29,6 +29,7 @@ const PATHS = {
   /** Ajustes de vídeo: tela. */
   tela: 'M3.5 5h17a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM8 21h8M12 17v4',
   /** Instalação limpa: pen drive. */
+  chave: 'M14.5 3.5a6 6 0 1 1-5.6 8.2L3.5 17.1V20.5h3.4v-2.2h2.2v-2.2h2.2l1-1a6 6 0 0 1 2.2-11.6ZM16.5 7.5h.01',
   pendrive: 'M8 10h8v9.5A1.5 1.5 0 0 1 14.5 21h-5A1.5 1.5 0 0 1 8 19.5ZM9.5 3h5v7h-5ZM11 5.5v1M13 5.5v1',
   /** Engrenagem (configurações). */
   engrenagem: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6'

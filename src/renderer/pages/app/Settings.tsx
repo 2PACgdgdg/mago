@@ -333,12 +333,24 @@ function AdminSection() {
     if (result.ok) {
       setStatus(result.data);
       setUser('');
+      window.dispatchEvent(new Event('mago:admin'));
     } else errors.apply(result.error);
   }
 
   async function lock() {
     const result = await call('admin:lock');
-    if (result.ok) setStatus(result.data);
+    if (result.ok) {
+      setStatus(result.data);
+      window.dispatchEvent(new Event('mago:admin'));
+    }
+  }
+
+  async function ownerOn() {
+    const result = await call('admin:owner-on');
+    if (result.ok) {
+      setStatus(result.data);
+      window.dispatchEvent(new Event('mago:admin'));
+    }
   }
 
   return (
@@ -347,12 +359,26 @@ function AdminSection() {
       {status.active ? (
         <>
           <p>
-            <Pill tone="ok">Administrador</Pill> Esta conta libera, neste PC, a receita exata do Mago Tweaks no Modo Extremo
-            {status.since ? ` (desde ${formatDateTime(status.since)})` : ''}.
+            <Pill tone="ok">Administrador</Pill>{' '}
+            {status.via === 'owner'
+              ? 'Esta é a conta do dono: tem todos os privilégios neste PC, sem senha.'
+              : `Esta conta libera, neste PC, a receita exata do Mago Tweaks no Modo Extremo${status.since ? ` (desde ${formatDateTime(status.since)})` : ''}.`}
           </p>
-          <div className="spaced">
-            <button className="btn btn-secondary" type="button" onClick={() => void lock()} data-testid="admin-lock">
+          <div className="row spaced">
+            <Link className="btn btn-secondary" to="/app/privilegios" data-testid="admin-privileges">
+              Ver os privilégios
+            </Link>
+            <button className="btn btn-ghost" type="button" onClick={() => void lock()} data-testid="admin-lock">
               Desligar o acesso de administrador
+            </button>
+          </div>
+        </>
+      ) : status.owner ? (
+        <>
+          <p>Esta é a conta do dono, e o acesso de administrador está desligado. Ligue de novo quando quiser, sem senha.</p>
+          <div className="spaced">
+            <button className="btn btn-secondary" type="button" onClick={() => void ownerOn()} data-testid="admin-owner-on">
+              Ligar o acesso de administrador
             </button>
           </div>
         </>
