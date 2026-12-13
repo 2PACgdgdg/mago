@@ -1,5 +1,7 @@
 # Mago · PC OPTIMIZATION
 
+[![testes](https://github.com/2PACgdgdg/mago/actions/workflows/ci.yml/badge.svg)](https://github.com/2PACgdgdg/mago/actions/workflows/ci.yml) [![licença GPL-3.0](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)](LICENSE)
+
 Otimizador de PCs com Windows que analisa o hardware e o sistema, explica cada ajuste e só propõe o que faz sentido
 para aquela máquina. Nome e logotipo ficam em [src/shared/brand.ts](src/shared/brand.ts).
 
