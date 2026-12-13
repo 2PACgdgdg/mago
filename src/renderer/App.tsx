@@ -22,6 +22,7 @@ import { Monitor } from './pages/app/Monitor';
 import { PatchNotes } from './pages/app/PatchNotes';
 import { Updates } from './pages/app/Updates';
 import { Profile } from './pages/app/Profile';
+import { FpsScore } from './pages/app/FpsScore';
 import { Report } from './pages/app/Report';
 import { Recommendations } from './pages/app/Recommendations';
 import { Settings } from './pages/app/Settings';
@@ -102,6 +103,7 @@ export function App() {
             <Route path="limpeza" element={<Cleanup />} />
             <Route path="video" element={<VideoTweaks />} />
             <Route path="instalacao-limpa" element={<CleanInstall />} />
+            <Route path="placar" element={<FpsScore />} />
             <Route path="relatorio" element={<Report />} />
             <Route path="relatorio/:runId" element={<Report />} />
             <Route path="historico" element={<History />} />

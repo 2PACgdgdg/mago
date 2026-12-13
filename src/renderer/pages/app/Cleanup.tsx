@@ -11,13 +11,14 @@ import {
   type TempScan,
   type TempTargetId
 } from '@shared/cleanup';
+import type { WindowsAppsRemoveResult, WindowsAppsScan } from '@shared/windows-apps';
 import { Alert, PageHeader, Pill } from '../../components/ui';
 import { CountUp, EASE_OUT, RevealItem, RevealList, Segmented } from '../../components/motion';
 import { PlayButton } from '../../components/PlayButton';
 import { call } from '../../lib/api';
 import { formatBytes, plural } from '../../lib/format';
 
-type Tab = 'temp' | 'devices' | 'programs';
+type Tab = 'temp' | 'devices' | 'programs' | 'apps';
 
 const DEFAULT_TEMP: readonly TempTargetId[] = ['temp-user', 'temp-win', 'recent', 'recycle-bin'];
 const dateFmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' });
@@ -36,11 +37,12 @@ export function Cleanup() {
         options={[
           { id: 'temp', label: 'Temporários' },
           { id: 'devices', label: 'Dispositivos' },
-          { id: 'programs', label: 'Programas' }
+          { id: 'programs', label: 'Programas' },
+          { id: 'apps', label: 'Apps do Windows' }
         ]}
       />
       <div id="cleanup-panel" role="tabpanel" aria-labelledby={`cleanup-tab-${tab}`}>
-        {tab === 'temp' ? <TempTab /> : tab === 'devices' ? <DevicesTab /> : <ProgramsTab />}
+        {tab === 'temp' ? <TempTab /> : tab === 'devices' ? <DevicesTab /> : tab === 'programs' ? <ProgramsTab /> : <AppsTab />}
       </div>
     </div>
   );
@@ -472,6 +474,189 @@ function ProgramsTab() {
             </li>
           ))}
         </ul>
+      ) : null}
+    </section>
+  );
+}
+
+/* ───────── Apps do Windows (Etapa 4): os que vêm com o Windows, um por um ───────── */
+
+function AppsTab() {
+  const [scan, setScan] = useState<WindowsAppsScan | null>(null);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [confirming, setConfirming] = useState(false);
+  const [understood, setUnderstood] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<WindowsAppsRemoveResult | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function load() {
+    setError(null);
+    const r = await call('apps:scan');
+    if (!r.ok) return setError(r.error.message);
+    setScan(r.data);
+    setSelected((prev) => new Set([...prev].filter((id) => r.data.installed.some((a) => a.id === id))));
+  }
+  useEffect(() => {
+    void load();
+  }, []);
+
+  const toggle = (id: string) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  async function remove() {
+    setBusy(true);
+    setError(null);
+    setNote(null);
+    const r = await call('apps:remove', { ids: [...selected], confirm: true });
+    setBusy(false);
+    setConfirming(false);
+    setUnderstood(false);
+    if (!r.ok) return setError(r.error.message);
+    setResult(r.data);
+    setSelected(new Set());
+    void load();
+  }
+
+  async function restore(fullName: string, label: string) {
+    setBusy(true);
+    setError(null);
+    setNote(null);
+    const r = await call('apps:restore', { fullName });
+    setBusy(false);
+    if (!r.ok) return setError(r.error.message);
+    setNote(r.data.restored ? `${label} foi reinstalado.` : `O Windows já tinha apagado o pacote do ${label}. A página dele na Microsoft Store foi aberta para você instalar de novo.`);
+    void load();
+  }
+
+  const installed = scan?.installed ?? [];
+  const groups: Array<{ title: string; sub: string; advice: 'pouco-usado' | 'se-nao-usa' }> = [
+    { title: 'Pouco usados', sub: 'Quase ninguém sente falta destes.', advice: 'pouco-usado' },
+    { title: 'Só se você não usa', sub: 'Muita gente usa estes. Tire só os que não são o seu caso.', advice: 'se-nao-usa' }
+  ];
+  const chosen = installed.filter((a) => selected.has(a.id));
+
+  return (
+    <section className="tool-group" aria-labelledby="apps-title" data-testid="cleanup-apps">
+      <header className="tool-group-head">
+        <h2 id="apps-title">Apps que vêm com o Windows</h2>
+        <p className="muted">
+          Marque os que você não usa. Eles saem só da sua conta do Windows, e dá para reinstalar aqui mesmo. Nada sai sem você confirmar a lista. Se você vai usar o
+          Modo Extremo, o ReviOS já tira a maioria destes de uma vez.
+        </p>
+      </header>
+      {error ? <Alert variant="danger">{error}</Alert> : null}
+      {note ? (
+        <Alert variant="ok" role="status">
+          {note}
+        </Alert>
+      ) : null}
+      {result ? (
+        <Alert variant={result.failed.length ? 'warn' : 'ok'} role="status">
+          {plural(result.removed.length, 'app removido', 'apps removidos')}
+          {result.failed.length ? `; ${plural(result.failed.length, 'não saiu', 'não saíram')} (o Windows recusou).` : '.'}
+        </Alert>
+      ) : null}
+      {!scan ? (
+        <p className="muted" role="status">
+          Lendo os apps desta conta…
+        </p>
+      ) : installed.length === 0 ? (
+        <p className="tool-big">Nenhum dos apps da lista está instalado nesta conta.</p>
+      ) : (
+        <>
+          <div className="tool-toolbar">
+            <span className="muted num">{plural(installed.length, 'app da lista instalado', 'apps da lista instalados')}</span>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => setSelected(new Set(installed.filter((a) => a.advice === 'pouco-usado').map((a) => a.id)))}
+              disabled={busy}
+              data-testid="apps-mark-recommended"
+            >
+              Marcar os pouco usados
+            </button>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSelected(new Set())} disabled={busy}>
+              Desmarcar todos
+            </button>
+          </div>
+          {groups.map((g) => {
+            const list = installed.filter((a) => a.advice === g.advice);
+            if (list.length === 0) return null;
+            return (
+              <div key={g.advice} className="tool-group">
+                <h3 className="tool-group-head">{g.title}</h3>
+                <p className="muted">{g.sub}</p>
+                <div className="tool-rows">
+                  {list.map((a) => (
+                    <div key={a.id} className="tool-row" data-testid="app-row" data-id={a.id}>
+                      <label className="tool-row-main">
+                        <input type="checkbox" checked={selected.has(a.id)} onChange={() => toggle(a.id)} disabled={busy} />
+                        <span>
+                          <span className="tool-row-title">{a.label}</span>
+                          <span className="tool-row-sub">
+                            {a.what}
+                            {a.note ? ` ${a.note}` : ''}
+                          </span>
+                        </span>
+                      </label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+          {confirming ? (
+            <div className="tool-confirm" role="group" aria-label="Confirmar a remoção" data-testid="apps-confirm">
+              <p>Estes apps vão sair da sua conta do Windows:</p>
+              <ul>
+                {chosen.map((a) => (
+                  <li key={a.id}>{a.label}</li>
+                ))}
+              </ul>
+              <label className="check">
+                <input type="checkbox" checked={understood} onChange={(e) => setUnderstood(e.target.checked)} data-testid="apps-understood" />
+                <span>Entendo. Se precisar de algum, reinstalo aqui ou pela Microsoft Store.</span>
+              </label>
+              <div className="row">
+                <PlayButton label={busy ? 'Removendo…' : `Remover ${plural(chosen.length, 'app', 'apps')}`} onClick={() => void remove()} disabled={busy || !understood} data-testid="apps-remove-now" />
+                <button type="button" className="btn btn-ghost" onClick={() => setConfirming(false)} disabled={busy}>
+                  Cancelar
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="row">
+              <button type="button" className="btn btn-secondary" onClick={() => setConfirming(true)} disabled={busy || chosen.length === 0} data-testid="apps-remove">
+                {chosen.length ? `Remover ${plural(chosen.length, 'app marcado', 'apps marcados')}` : 'Marque os apps que você não usa'}
+              </button>
+            </div>
+          )}
+        </>
+      )}
+      {scan && scan.removed.length > 0 ? (
+        <div className="tool-group" data-testid="apps-removed">
+          <h3 className="tool-group-head">Removidos por você</h3>
+          <div className="tool-rows">
+            {scan.removed.map((r) => (
+              <div key={r.fullName} className="tool-row">
+                <span className="tool-row-main">
+                  <span className="tool-row-title">{r.label}</span>
+                  <span className="tool-row-sub">removido em {dateFmt.format(new Date(r.removedAt))}</span>
+                </span>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => void restore(r.fullName, r.label)} disabled={busy}>
+                  Reinstalar
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
       ) : null}
     </section>
   );

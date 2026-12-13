@@ -23,8 +23,8 @@ import type { ExtremeFacts, PlaybookVersion } from './extreme-recipe';
 
 /* ───────── Downloads fixados (hash conferido por humano em 2026-11-29) ───────── */
 
-/** 'rufus' é da Instalação limpa (shared/install-media.ts), que usa o mesmo baixador com hash fixado. */
-export type DownloadId = 'ame-cli' | 'revios-playbook' | 'revios-source' | 'revision-tool' | 'sevenzip' | 'rufus' | 'fido';
+/** 'rufus' e 'fido' são da Instalação limpa (shared/install-media.ts) e 'presentmon' do Placar de FPS (shared/fps.ts): o mesmo baixador com hash fixado. */
+export type DownloadId = 'ame-cli' | 'revios-playbook' | 'revios-source' | 'revision-tool' | 'sevenzip' | 'rufus' | 'fido' | 'presentmon';
 
 export interface PinnedDownload {
   id: DownloadId;

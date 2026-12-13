@@ -298,8 +298,8 @@ describe('Instalação limpa', () => {
 /* ───────── Política dos scripts de ferramenta ───────── */
 
 describe('scripts de ferramenta (tool-*): política', () => {
-  it('são três, com "check" e simulação, parâmetros validados e sem "exit"', () => {
-    expect(TOOL_SCRIPTS).toEqual(['tool-close-apps.ps1', 'tool-devices.ps1', 'tool-programs.ps1']);
+  it('são quatro, com "check" e simulação, parâmetros validados e sem "exit"', () => {
+    expect(TOOL_SCRIPTS).toEqual(['tool-apps.ps1', 'tool-close-apps.ps1', 'tool-devices.ps1', 'tool-programs.ps1']);
     for (const f of TOOL_SCRIPTS) {
       const text = src(f);
       expect(text, f).toMatch(/\[ValidateSet\('check'/);

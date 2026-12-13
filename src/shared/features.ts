@@ -34,7 +34,7 @@ export interface Feature {
   description: string;
   status: FeatureStatus;
   /** Fase do plano de desenvolvimento em que a funcionalidade é entregue. */
-  phase: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
+  phase: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
   /** Só as funcionalidades que têm uma página própria aparecem na Home. */
   home?: FeatureHome;
 }
@@ -54,7 +54,8 @@ export const PHASES: Record<Feature['phase'], string> = {
   11: 'Sessão mantida, apresentação inicial, cuidados com o PC, atualização de programas, Home e botão ▶',
   12: 'Ampliação da otimização: serviços do Windows, aba Input lag e efeitos visuais',
   13: 'Modo Extremo: ReviOS, ajustes agressivos e limpeza (irreversível, atrás de aviso e confirmação)',
-  14: 'Nova identidade, Modo Jogo, Limpeza (temporários, dispositivos e programas), Ajustes de vídeo, Instalação limpa e papel de parede do Mago'
+  14: 'Nova identidade, Modo Jogo, Limpeza (temporários, dispositivos e programas), Ajustes de vídeo, Instalação limpa e papel de parede do Mago',
+  15: 'Receita adaptada a cada PC, conta do dono, apps do Windows, ISO oficial e Placar de FPS'
 };
 
 export const FEATURES: readonly Feature[] = [
@@ -381,7 +382,7 @@ export const FEATURES: readonly Feature[] = [
     id: 'cleanup',
     title: 'Limpeza',
     description:
-      'Três limpezas num lugar só. Temporários: Temp, Temp do Windows, Prefetch, Recentes, cache de shaders da NVIDIA e Lixeira, cada um escolhido por você. Dispositivos: remove do Gerenciador de Dispositivos o que não está mais conectado. Programas: chama o desinstalador do próprio programa e depois procura as sobras; pastas vão para a Lixeira e chaves do registro ganham uma cópia de segurança antes de sair.',
+      'Quatro limpezas num lugar só. Apps do Windows: os que vêm com o Windows, um por um, com o que cada um é; nada vem marcado, a lista é confirmada antes e eles saem só da sua conta, com Reinstalar. Temporários: Temp, Temp do Windows, Prefetch, Recentes, cache de shaders da NVIDIA e Lixeira, cada um escolhido por você. Dispositivos: remove do Gerenciador de Dispositivos o que não está mais conectado. Programas: chama o desinstalador do próprio programa e depois procura as sobras; pastas vão para a Lixeira e chaves do registro ganham uma cópia de segurança antes de sair.',
     status: 'available',
     phase: 14,
     home: {
@@ -405,6 +406,21 @@ export const FEATURES: readonly Feature[] = [
       icon: 'pendrive',
       tagline: 'Pen drive de instalação do Windows: o Mago baixa o Rufus e guia cada passo.',
       cta: 'Abrir o passo a passo'
+    }
+  },
+  {
+    id: 'fps-score',
+    title: 'Placar de FPS',
+    description:
+      'Mede o FPS de verdade enquanto você joga, com o PresentMon (da Intel, código aberto), baixado do GitHub oficial com o SHA-256 conferido. Mostra o FPS médio e o 1% e o 0,1% baixos (os piores quadros, que dão a sensação de travada) e compara duas medições. O placar pode ser salvo num arquivo para comparar depois de formatar. O PresentMon só lê os quadros: não muda nada no Windows nem no jogo.',
+    status: 'available',
+    phase: 15,
+    home: {
+      group: 'analisar',
+      route: '/app/placar',
+      icon: 'placar',
+      tagline: 'Mede o FPS no jogo e compara antes e depois de otimizar ou formatar.',
+      cta: 'Abrir o placar'
     }
   },
   {

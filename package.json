@@ -1,7 +1,7 @@
 {
   "name": "mago",
   "productName": "Mago",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Otimizador de PCs com Windows que analisa o hardware e só recomenda o que faz sentido para ele.",
   "author": "Mago",
   "license": "GPL-3.0-or-later",

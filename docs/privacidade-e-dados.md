@@ -114,6 +114,8 @@ O **Modo Extremo** (aba separada, atrás de um aviso forte e de uma frase digita
 - **Acesso de administrador:** a conta liberada guarda só uma marca da credencial e a data, apagadas com a conta. A senha não é guardada; o hash dela vai dentro do app apenas quando quem gera o instalador define um acesso (os instaladores publicados no GitHub não têm).
 - **ISO do Windows:** quando você pede, o Fido (do GitHub oficial, hash conferido) faz à Microsoft o mesmo pedido que o site de download faz, e o Mago baixa a ISO do servidor da Microsoft e lê a página de download para conferir o SHA-256. A Microsoft vê o pedido como o de qualquer download do site dela. Nenhum dado seu é enviado. A ISO fica em `Downloads\Mago`.
 - **ReviOS 26.10:** o código-fonte vem do GitHub do projeto (codeload.github.com) e o Revision Tool do GitHub oficial, ambos com SHA-256 fixado.
+- **Apps do Windows:** a lista "Removidos por você" guarda, por conta, o nome do app, o nome do pacote, a pasta dele em WindowsApps e a data. Some quando você reinstala o app.
+- **Placar de FPS:** na primeira medição o Mago baixa o PresentMon do GitHub da Intel (cerca de 1 MB, SHA-256 fixado) para a pasta de dados. Cada medição guarda, por conta, o nome que você deu, a data, o nome do programa medido e os números; o arquivo bruto do PresentMon é apagado logo depois do resumo. O PresentMon só lê os quadros dos programas na tela durante a medição. Salvar o placar num arquivo só acontece quando você pede, no lugar que você escolhe, e o arquivo não leva e-mail nem nome da conta.
 
 ### Sessão mantida e apresentação inicial (Fase 11)
 

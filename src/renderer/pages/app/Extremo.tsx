@@ -11,6 +11,7 @@ import {
 } from '@shared/extreme';
 import { ADMIN_ONLY, buildName, planRecipe, recipeRequirements, type RecipeItem, type RecipeMode } from '@shared/extreme-recipe';
 import type { Result } from '@shared/result';
+import { REVIOS_ALWAYS_REMOVES } from '@shared/windows-apps';
 import { Alert, PageHeader, Pill } from '../../components/ui';
 import { Segmented } from '../../components/motion';
 import { call } from '../../lib/api';
@@ -291,6 +292,19 @@ export function Extremo() {
             );
           })}
         </ul>
+
+        <details className="xtreme-always" data-testid="extremo-always-removes">
+          <summary>O ReviOS sempre remove estes {REVIOS_ALWAYS_REMOVES.length} apps, de todas as contas do Windows</summary>
+          <p className="muted">
+            Esta parte não tem escolha item a item. Se você usa algum deles, reinstale depois pela Microsoft Store, ou use a aba Apps do Windows, na Limpeza, em vez do
+            Modo Extremo.
+          </p>
+          <ul>
+            {REVIOS_ALWAYS_REMOVES.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </details>
 
         <div className="xtreme-downloads" data-testid="extremo-downloads">
           {(state?.downloads ?? []).map((d) => (

@@ -275,3 +275,22 @@
     width: 100%;
   }
 }
+
+/* O que o ReviOS sempre remove (dito antes de aplicar). */
+.xtreme-always {
+  margin: 4px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+}
+.xtreme-always summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 600;
+}
+.xtreme-always ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  columns: 2 220px;
+  color: var(--text-2);
+}

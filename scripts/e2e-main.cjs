@@ -275,7 +275,7 @@ app.whenReady().then(async () => {
     await waitFor(exists('[data-testid=home-page]'), 'Home');
     check('depois da apresentação inicial entra na Home (a página de entrada, separada do Painel)', (await run(`location.hash`)) === '#/app' && (await run(exists('[data-testid=home-hero]'))));
     const navInfo = await run(`({ links: document.querySelectorAll('.sidebar .nav-link').length, icons: document.querySelectorAll('.sidebar .nav-link svg.nav-icon').length, active: [...document.querySelectorAll('.sidebar .nav-link.active')].map((a) => a.textContent), titles: [...document.querySelectorAll('.nav-title')].map((t) => t.textContent) })`);
-    check('menu lateral: Home e mais 19 itens (20), todos com ícone, em 5 grupos (Analisar, Otimizar, Ferramentas, Resultados, Aprender), e só o item atual (Home) marcado', navInfo.links === 20 && navInfo.icons === 20 && navInfo.titles.join('|') === 'Analisar|Otimizar|Ferramentas|Resultados|Aprender' && navInfo.active.length === 1 && navInfo.active[0] === 'Home', JSON.stringify(navInfo));
+    check('menu lateral: Home e mais 20 itens (21), todos com ícone, em 5 grupos (Analisar, Otimizar, Ferramentas, Resultados, Aprender), e só o item atual (Home) marcado', navInfo.links === 21 && navInfo.icons === 21 && navInfo.titles.join('|') === 'Analisar|Otimizar|Ferramentas|Resultados|Aprender' && navInfo.active.length === 1 && navInfo.active[0] === 'Home', JSON.stringify(navInfo));
     await shot('06-home');
 
     // ── Fase 1: painel sem análise, análise REAL deste computador e conferência com fonte independente ──
@@ -694,7 +694,7 @@ app.whenReady().then(async () => {
       await run(`(() => { const t = document.querySelector('[data-testid=cleanup-tab-temp]'); t.focus(); t.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); })()`);
       await waitFor(exists('[data-testid=cleanup-devices]'), 'aba Dispositivos pela seta');
       const tabKb = await run(`({ focused: document.activeElement?.dataset.testid ?? null, selected: document.querySelector('[data-testid=cleanup-tab-devices]').getAttribute('aria-selected'), tabbable: [...document.querySelectorAll('.seg-tab')].map((b) => b.tabIndex).join(',') })`);
-      check('Limpeza: a seta para a direita leva à aba Dispositivos e o foco vai junto; só a aba ativa entra no Tab', tabKb.focused === 'cleanup-tab-devices' && tabKb.selected === 'true' && tabKb.tabbable === '-1,0,-1', JSON.stringify(tabKb));
+      check('Limpeza: a seta para a direita leva à aba Dispositivos e o foco vai junto; só a aba ativa entra no Tab', tabKb.focused === 'cleanup-tab-devices' && tabKb.selected === 'true' && tabKb.tabbable === '-1,0,-1,-1', JSON.stringify(tabKb));
       await waitFor(`!!document.querySelector('[data-testid=device-row]') || /Nenhum dispositivo/.test(document.querySelector('[data-testid=cleanup-devices]').textContent) || !!document.querySelector('[data-testid=cleanup-devices] .alert-danger')`, 'leitura dos dispositivos', 90000);
       const dev = await run(`({ err: document.querySelector('[data-testid=cleanup-devices] .alert-danger')?.textContent ?? null, rows: document.querySelectorAll('[data-testid=device-row]').length })`);
       check('Limpeza (dispositivos): lê o Gerenciador de Dispositivos sem erro (nada é removido aqui)', dev.err === null, `${dev.rows} desconectados`);
@@ -704,6 +704,12 @@ app.whenReady().then(async () => {
       const prog = await run(`({ err: document.querySelector('[data-testid=cleanup-programs] .alert-danger')?.textContent ?? null, rows: document.querySelectorAll('[data-testid=program-row]').length })`);
       check('Limpeza (programas): lista os programas instalados sem erro (nenhum é desinstalado aqui)', prog.err === null && prog.rows > 0, `${prog.rows} programas`);
       await shot('p14-04-limpeza-programas');
+      // Apps do Windows (Etapa 4): SÓ leitura. Lista os da conta, nada vem marcado e Remover fica travado (nenhum app sai aqui).
+      await click('[data-testid=cleanup-tab-apps]');
+      await waitFor(`!!document.querySelector('[data-testid=app-row]') || /Nenhum dos apps/.test(document.querySelector('[data-testid=cleanup-apps]')?.textContent ?? '') || !!document.querySelector('[data-testid=cleanup-apps] .alert-danger')`, 'apps do Windows', 90000);
+      const wa = await run(`({ err: document.querySelector('[data-testid=cleanup-apps] .alert-danger')?.textContent ?? null, rows: document.querySelectorAll('[data-testid=app-row]').length, checked: document.querySelectorAll('[data-testid=app-row] input:checked').length, removeDisabled: document.querySelector('[data-testid=apps-remove]')?.disabled ?? true })`);
+      check('Limpeza (apps do Windows): lê os apps desta conta sem erro, nenhum vem marcado e Remover fica travado', wa.err === null && wa.checked === 0 && wa.removeDisabled === true, JSON.stringify(wa));
+      await shot('p15-01-apps-do-windows');
 
       // Ajustes de vídeo: o estado do MPO na tela bate com o registro lido por fora do app.
       await go('#/app/video', '[data-testid=mpo]');
@@ -736,6 +742,16 @@ app.whenReady().then(async () => {
       const after = await run(`({ steps: document.querySelectorAll('[data-testid=ci-after] > .step').length, extremo: !!document.querySelector('[data-testid=ci-after] a[href$="#/app/extremo"]') })`);
       check('Instalação limpa (depois de instalar): 7 passos na ordem, com o atalho para o Modo Extremo', after.steps === 7 && after.extremo, JSON.stringify(after));
       await shot('p14-07-instalacao-limpa-depois');
+
+      // Placar de FPS: SÓ leitura (medir pede administrador e o jogo aberto). Abre vazio, explica os passos e não mede sem nome.
+      await go('#/app/placar', '[data-testid=fps-measure]');
+      await waitFor(`!document.querySelector('[data-testid=fps-measure]').disabled`, 'estado do placar');
+      const fpsUi = await run(`window.mago.invoke('fps:state').then((r) => ({ ok: r.ok, phase: r.data?.phase, results: r.data?.results.length, empty: !!document.querySelector('[data-testid=fps-empty]'), exportDisabled: document.querySelector('[data-testid=fps-export]').disabled, steps: document.querySelectorAll('.fps-how li').length }))`);
+      await click('[data-testid=fps-measure]');
+      await waitFor(exists('[data-testid=fps-page] .field-error'), 'pedido de nome');
+      const fpsNoName = await run(`({ msg: document.querySelector('[data-testid=fps-page] .field-error').textContent, status: !!document.querySelector('[data-testid=fps-status]') })`);
+      check('Placar de FPS: abre sem medições, com os 3 passos, Salvar travado, e não mede enquanto a medição não tem nome', fpsUi.ok && fpsUi.phase === 'idle' && fpsUi.results === 0 && fpsUi.empty && fpsUi.exportDisabled && fpsUi.steps === 3 && /nome/.test(fpsNoName.msg) && !fpsNoName.status, JSON.stringify({ ...fpsUi, ...fpsNoName }));
+      await shot('p15-02-placar-de-fps');
 
       // Modo Extremo: SÓ leitura. Lê este PC, monta a receita adaptada e trava o que é só do administrador (este build não tem um).
       await go('#/app/extremo', '[data-testid=extremo-plan]');
@@ -1516,7 +1532,7 @@ app.whenReady().then(async () => {
         promises: document.querySelectorAll('[data-testid=home-promises] .home-steps li').length
       })`);
       check('Home: cumprimenta pelo nome, mostra o perfil (CS2, Avançada) e as 4 ações rápidas, cada uma com o seu ▶', /Ana Souza/.test(home.title) && /Counter-Strike 2/.test(home.chips) && /Avançada/.test(home.chips) && sameP11(home.tiles, ['home-tile-scan', 'home-tile-optimize', 'home-tile-upgrade', 'home-tile-guided']) && home.plays >= 6, JSON.stringify({ tiles: home.tiles, plays: home.plays }));
-      check('Home: apresenta as funcionalidades em 4 grupos, 17 funcionalidades, e a seção "Como o Mago trabalha"', sameP11(home.groups, ['analisar', 'otimizar', 'manter', 'aprender']) && sameP11(home.features, ['scan', 'dashboard', 'monitoring', 'engine', 'apply', 'goal-level', 'report', 'system-updates', 'patch-notes', 'tutorials', 'care', 'advanced', 'input-lag', 'game-boost', 'video-tweaks', 'cleanup', 'clean-install']) && home.promises === 4, home.features.join(','));
+      check('Home: apresenta as funcionalidades em 4 grupos, 18 funcionalidades, e a seção "Como o Mago trabalha"', sameP11(home.groups, ['analisar', 'otimizar', 'manter', 'aprender']) && sameP11(home.features, ['scan', 'dashboard', 'monitoring', 'engine', 'apply', 'goal-level', 'report', 'system-updates', 'patch-notes', 'tutorials', 'care', 'advanced', 'input-lag', 'game-boost', 'video-tweaks', 'cleanup', 'clean-install', 'fps-score']) && home.promises === 4, home.features.join(','));
       check('Home: o botão principal reflete o plano (alterações automáticas recomendadas = as do plano) ou diz que não há nada a aplicar', automatic11.length > 0 ? new RegExp('Otimizar agora \\(' + automatic11.length + '\\)').test(home.cta) : /Nada a aplicar automaticamente/.test(home.cta), `${automatic11.length} automáticas: ${automatic11.join(', ')}`);
       await shot('p11-10-home');
       // cada atalho da Home leva a uma página que existe (rota desconhecida redireciona para a Home, e isso apareceria aqui)

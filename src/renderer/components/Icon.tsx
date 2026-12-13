@@ -31,6 +31,8 @@ const PATHS = {
   /** Instalação limpa: pen drive. */
   chave: 'M14.5 3.5a6 6 0 1 1-5.6 8.2L3.5 17.1V20.5h3.4v-2.2h2.2v-2.2h2.2l1-1a6 6 0 0 1 2.2-11.6ZM16.5 7.5h.01',
   pendrive: 'M8 10h8v9.5A1.5 1.5 0 0 1 14.5 21h-5A1.5 1.5 0 0 1 8 19.5ZM9.5 3h5v7h-5ZM11 5.5v1M13 5.5v1',
+  /** Placar de FPS: velocímetro. */
+  placar: 'M3.5 17a8.5 8.5 0 1 1 17 0M12 17l4-5M6.6 11.6l1.3 1M12 8.5v1.7M17.4 11.6l-1.3 1M10.5 17h3',
   /** Engrenagem (configurações). */
   engrenagem: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6'
 } as const;

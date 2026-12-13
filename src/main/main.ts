@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { mkdir, readdir, statfs, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, stat, statfs, writeFile } from 'node:fs/promises';
 import { MS_ISO_HASH_PAGE } from '@shared/install-media';
 import path from 'node:path';
 import { app, BrowserWindow, dialog, Menu, safeStorage, session as electronSession, shell, type IpcMainInvokeEvent } from 'electron';
@@ -38,9 +38,12 @@ import { UserDataService } from './privacy/user-data';
 import { downloadLarge, downloadPinned, type DownloadResponse } from './extreme/download';
 import { ExtremeService, type ExtractFn, type LaunchConsoleFn } from './extreme/service';
 import { AdminAccess, isAdminCredential } from './auth/admin';
+import { RemovedAppsRepo, WindowsAppsService } from './tools/windows-apps';
 import { CleanupService } from './tools/cleanup';
 import { GameBoostService } from './tools/game-boost';
 import { detectArch, InstallMediaService } from './tools/install-media';
+import { FpsService } from './fps/service';
+import { joinArgs } from './fps/presentmon';
 import { prepareWallpaper, sha256OfFile } from './tools/wallpaper-file';
 import { NvidiaSmiProbe } from './scan/nvidia-smi';
 import { PowerShellRunner, powershellPath } from './scan/runner';
@@ -81,16 +84,35 @@ function appInfo(): AppInfo {
   };
 }
 
-async function saveExport(json: string): Promise<{ saved: boolean; path: string | null }> {
+async function saveExport(json: string, title = 'Exportar meus dados', fileName = 'mago-meus-dados.json'): Promise<{ saved: boolean; path: string | null }> {
   const options = {
-    title: 'Exportar meus dados',
-    defaultPath: path.join(app.getPath('documents'), 'mago-meus-dados.json'),
+    title,
+    defaultPath: path.join(app.getPath('documents'), fileName),
     filters: [{ name: 'JSON', extensions: ['json'] }]
   };
   const choice = mainWindow ? await dialog.showSaveDialog(mainWindow, options) : await dialog.showSaveDialog(options);
   if (choice.canceled || !choice.filePath) return { saved: false, path: null };
   await writeFile(choice.filePath, json, 'utf8');
   return { saved: true, path: choice.filePath };
+}
+
+/** Abre um placar de FPS escolhido pela pessoa (só .json, no máximo 1 MB). O conteúdo é validado depois, no serviço. */
+async function openFpsFile(): Promise<{ canceled: true } | { canceled: false; data: unknown }> {
+  const options = {
+    title: 'Abrir placar de FPS',
+    defaultPath: app.getPath('documents'),
+    filters: [{ name: 'Placar do Mago (JSON)', extensions: ['json'] }],
+    properties: ['openFile' as const]
+  };
+  const choice = mainWindow ? await dialog.showOpenDialog(mainWindow, options) : await dialog.showOpenDialog(options);
+  const file = choice.filePaths[0];
+  if (choice.canceled || !file) return { canceled: true };
+  try {
+    if ((await stat(file)).size > 1024 * 1024) return { canceled: false, data: null };
+    return { canceled: false, data: JSON.parse(await readFile(file, 'utf8')) as unknown };
+  } catch {
+    return { canceled: false, data: null };
+  }
 }
 
 function start(): void {
@@ -265,6 +287,8 @@ function start(): void {
   const toolSteps = new ScriptStepRunner(runner, new ElevatedLauncher({ scriptsDir, hashes: __SCRIPT_HASHES__ }), __SCRIPT_HASHES__);
   const boost = new GameBoostService({ runner, openProgram: (exe) => shell.openPath(exe) });
   const cleanup = new CleanupService({ steps: toolSteps });
+  const apps = new WindowsAppsService({ steps: toolSteps });
+  const removedApps = new RemovedAppsRepo(db);
   const media = new InstallMediaService({
     downloadOne: (spec, destDir, onProgress, signal) =>
       downloadPinned(
@@ -334,10 +358,45 @@ function start(): void {
     }
   });
 
+  // Placar de FPS: o PresentMon (Intel, MIT) fixado por hash, rodado com administrador (os eventos de quadro do Windows exigem) e
+  // sem janela. Ele só LÊ. O CSV fica na pasta de dados e é apagado depois de resumido.
+  const fps = new FpsService(db, {
+    downloadOne: (spec, destDir, onProgress) =>
+      downloadPinned(spec, destDir, {
+        fetch: async (url, init) => {
+          const response = await officialSession.fetch(url, init);
+          return { status: response.status, headers: { get: (n) => response.headers.get(n) }, body: response.body } satisfies DownloadResponse;
+        },
+        userAgent: `Mago/${__APP_VERSION__} (Placar de FPS; sem dados pessoais)`,
+        onProgress: (fraction) => onProgress(Math.round(fraction * spec.sizeBytes))
+      }),
+    sha256Of: sha256OfFile,
+    runElevated: (exe, args, timeoutMs) =>
+      new Promise((resolve) => {
+        const quote = (text: string) => `'${text.replaceAll("'", "''")}'`;
+        const command = `$p = Start-Process -FilePath ${quote(exe)} -ArgumentList ${quote(joinArgs(args))} -Verb RunAs -WindowStyle Hidden -Wait -PassThru; [Console]::Out.Write([string]$p.ExitCode)`;
+        execFile(powershellPath(), ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', command], { windowsHide: true, timeout: timeoutMs }, (error, stdout) => {
+          if (error) {
+            const lines = error.message.split(/\r?\n/);
+            return resolve((lines.find((l) => /cancel|recus|1223/i.test(l)) ?? lines[0] ?? 'erro').slice(0, 200));
+          }
+          const code = String(stdout ?? '').trim();
+          resolve(code === '0' || code === '' ? '' : `o PresentMon terminou com o código ${code}`);
+        });
+      }),
+    readText: async (file) => readFile(file, 'utf8').catch(() => null),
+    removeFile: async (file) => rm(file, { force: true }),
+    dir: path.join(dataDir, 'fps'),
+    emit: (userId, state) => {
+      if (session.userId === userId && mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('fps:progress', state);
+    }
+  });
+  const fpsFiles = { save: (json: string) => saveExport(json, 'Salvar placar de FPS', 'mago-placar-fps.json'), open: openFpsFile };
+
   // Papel de parede do Mago (última ação da otimização): uma cópia estável na pasta de dados, que o script lê por MAGO_WALLPAPER.
   prepareWallpaper(dataDir);
 
-  registerIpc(createHandlers({ auth, session, userData, scan, engine, exec, tutorials, monitor, network, patchNotes, updates, extreme, admin, boost, cleanup, media, remembered, onboarding, care: careContent, openExternal, appInfo, saveExport }), (event: IpcMainInvokeEvent) => {
+  registerIpc(createHandlers({ auth, session, userData, scan, engine, exec, tutorials, monitor, network, patchNotes, updates, extreme, admin, apps, removedApps, boost, cleanup, media, fps, fpsFiles, remembered, onboarding, care: careContent, openExternal, appInfo, saveExport }), (event: IpcMainInvokeEvent) => {
     const frame = event.senderFrame;
     return (
       mainWindow !== null &&

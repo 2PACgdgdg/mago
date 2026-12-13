@@ -64,6 +64,7 @@ const NAV: ReadonlyArray<{ group: string; items: readonly NavItem[] }> = [
     group: 'Resultados',
     items: [
       { to: '/app/relatorio', label: 'Relatório', icon: 'relatorio', featureId: 'report' },
+      { to: '/app/placar', label: 'Placar de FPS', icon: 'placar', featureId: 'fps-score' },
       { to: '/app/historico', label: 'Histórico', icon: 'historico', featureId: 'report' }
     ]
   },

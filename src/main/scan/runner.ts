@@ -30,7 +30,8 @@ export type ScriptName =
   | 'extreme-facts.ps1'
   | 'tool-close-apps.ps1'
   | 'tool-devices.ps1'
-  | 'tool-programs.ps1';
+  | 'tool-programs.ps1'
+  | 'tool-apps.ps1';
 
 export type ScriptErrorKind = 'integrity' | 'spawn' | 'timeout' | 'cancelled' | 'exit' | 'parse';
 

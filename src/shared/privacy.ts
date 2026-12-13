@@ -201,6 +201,21 @@ export const DATA_INVENTORY: readonly DataItem[] = [
     active: true
   },
   {
+    id: 'apps.removed',
+    label: 'Apps do Windows que você removeu pelo Mago',
+    purpose: 'Mostrar a lista "Removidos por você" e reinstalar cada app com um clique.',
+    protection: 'Banco local, vinculado à sua conta e apagado com ela. Guarda o nome do app, o nome do pacote, a pasta do pacote dentro de WindowsApps e a data. Some da lista quando você reinstala o app.',
+    active: true
+  },
+  {
+    id: 'fps.results',
+    label: 'Medições do Placar de FPS',
+    purpose: 'Mostrar o seu placar e comparar uma medição com outra.',
+    protection:
+      'Banco local, vinculado à sua conta e apagado com ela. Guarda o nome que você deu, a data, o nome do programa medido (ex.: o .exe do jogo) e os números (FPS e tempos de quadro). O arquivo bruto do PresentMon é apagado assim que o resumo é feito. O PresentMon fica na pasta de dados do Mago, com o hash conferido antes de cada uso. Salvar o placar num arquivo só acontece quando você pede, no lugar que você escolhe.',
+    active: true
+  },
+  {
     id: 'admin.access',
     label: 'Acesso de administrador (só no app do dono)',
     purpose: 'Lembrar que esta conta, neste PC, liberou a receita exata do Mago Tweaks no Modo Extremo.',

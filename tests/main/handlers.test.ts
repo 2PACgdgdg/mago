@@ -13,10 +13,13 @@ import type { PatchNotesApi } from '../../src/main/patchnotes/service';
 import type { UpdatesApi } from '../../src/main/updates/service';
 import type { ExtremeApi } from '../../src/main/extreme/service';
 import type { AdminApi } from '../../src/main/auth/admin';
+import type { RemovedRecord, WindowsAppsApi } from '../../src/main/tools/windows-apps';
 import type { ExtremeState } from '../../src/shared/extreme';
 import type { GameBoostApi } from '../../src/main/tools/game-boost';
 import type { CleanupApi } from '../../src/main/tools/cleanup';
 import type { InstallMediaApi } from '../../src/main/tools/install-media';
+import type { FpsApi } from '../../src/main/fps/service';
+import type { FpsState } from '../../src/shared/fps';
 import type { RememberedSessionsApi } from '../../src/main/auth/remembered-session';
 import { careContent } from '../../src/main/care/content';
 import type { OnboardingApi } from '../../src/main/onboarding/repo';
@@ -43,6 +46,11 @@ const APP_INFO: AppInfo = {
 
 let handlers: Handlers;
 let admin: { [K in keyof AdminApi]: Mock<AdminApi[K]> };
+let apps: { [K in keyof WindowsAppsApi]: Mock<WindowsAppsApi[K]> };
+let removedStore: RemovedRecord[] = [];
+let fps: { [K in keyof FpsApi]: Mock<FpsApi[K]> };
+let fpsFiles: { save: Mock<HandlerDeps['fpsFiles']['save']>; open: Mock<HandlerDeps['fpsFiles']['open']> };
+const fpsState: FpsState = { phase: 'idle', until: null, presentMonReady: true, results: [], error: null };
 let extreme: { [K in keyof ExtremeApi]: Mock<ExtremeApi[K]> };
 /** O fake do acesso de administrador responde com isto. */
 let adminActive = false;
@@ -186,8 +194,29 @@ beforeEach(() => {
     lock: vi.fn<AdminApi['lock']>(() => ({ configured: true, active: false, since: null, owner: false, via: null })),
     ownerOn: vi.fn<AdminApi['ownerOn']>(() => ({ ok: true, data: { configured: true, active: true, since: 1, owner: true, via: 'owner' } }))
   };
+  removedStore = [];
+  apps = {
+    scan: vi.fn<WindowsAppsApi['scan']>(async () => ({ ok: true, data: [{ id: 'clipchamp', label: 'Clipchamp', what: 'Editor', advice: 'pouco-usado', note: null }] })),
+    remove: vi.fn<WindowsAppsApi['remove']>(async (ids) => ({ ok: true, data: { result: { removed: [...ids], failed: [] }, records: ids.map((id) => ({ id, label: id, fullName: id + '_1.0_x64__abc', family: id + '_abc', location: 'C:\\Program Files\\WindowsApps\\' + id, removedAt: 1 })) } })),
+    restore: vi.fn<WindowsAppsApi['restore']>(async () => ({ ok: true, data: { restored: true, notStaged: false } }))
+  };
+  fps = {
+    state: vi.fn<FpsApi['state']>(async () => fpsState),
+    measure: vi.fn<FpsApi['measure']>(async (_u, input) => ({ ok: true, data: { id: 'aaaaaaaa-0000', label: input.label, at: 1, app: 'Game.exe', frames: 6000, seconds: 60, avgFps: 100, low1Fps: 70, low01Fps: 50, medianMs: 10, p99Ms: 14.3 } })),
+    remove: vi.fn<FpsApi['remove']>(async () => fpsState),
+    exportFile: vi.fn<FpsApi['exportFile']>(() => ({ mago: 'placar-fps', v: 1, results: [] })),
+    importFile: vi.fn<FpsApi['importFile']>(async () => ({ ok: true, data: { added: 2, state: fpsState } }))
+  };
+  fpsFiles = {
+    save: vi.fn<HandlerDeps['fpsFiles']['save']>(async () => ({ saved: true, path: 'C:\\placar.json' })),
+    open: vi.fn<HandlerDeps['fpsFiles']['open']>(async () => ({ canceled: false, data: { mago: 'placar-fps' } }))
+  };
   handlers = createHandlers({
     admin,
+    apps,
+    fps,
+    fpsFiles,
+    removedApps: { list: () => removedStore, add: (_u, r) => void (removedStore = [...r, ...removedStore]), remove: (_u, f) => void (removedStore = removedStore.filter((x) => x.fullName !== f)) },
     boost,
     cleanup,
     media,
@@ -1154,5 +1183,60 @@ describe('acesso de administrador e Modo Extremo', () => {
     await handlers['extreme:prepare-revios']({ confirmPhrase: 'x', mode: 'exact' });
     expect(extreme.prepareAmelioration).toHaveBeenLastCalledWith({ confirmPhrase: 'x', mode: 'exact', options: [] }, { admin: true });
     adminActive = false;
+  });
+});
+
+describe('apps do Windows (Etapa 4)', () => {
+  it('remover exige a confirmação; o que saiu fica guardado para reinstalar, e a tela nunca recebe a pasta do pacote', async () => {
+    await signUp();
+    expect((await handlers['apps:remove']({ ids: ['clipchamp'] })).ok).toBe(false);
+    expect(apps.remove).not.toHaveBeenCalled();
+    const r = await handlers['apps:remove']({ ids: ['clipchamp'], confirm: true });
+    expect(r).toMatchObject({ ok: true, data: { removed: ['clipchamp'] } });
+    const scan = await handlers['apps:scan'](undefined);
+    expect(scan.ok && scan.data.removed.map((x) => x.id)).toEqual(['clipchamp']);
+    expect(JSON.stringify(scan)).not.toContain('WindowsApps');
+  });
+
+  it('reinstalar só aceita um app que esta conta removeu; se o Windows apagou o pacote, abre a página na Microsoft Store', async () => {
+    await signUp();
+    expect((await handlers['apps:restore']({ fullName: 'Outro.App_1_x64__z' })).ok).toBe(false);
+    await handlers['apps:remove']({ ids: ['clipchamp'], confirm: true });
+    apps.restore.mockResolvedValueOnce({ ok: true, data: { restored: false, notStaged: true } });
+    const r = await handlers['apps:restore']({ fullName: 'clipchamp_1.0_x64__abc' });
+    expect(r).toEqual({ ok: true, data: { restored: false, storeOpened: true } });
+    expect(openExternal).toHaveBeenLastCalledWith('ms-windows-store://pdp/?PFN=clipchamp_abc');
+    const ok2 = await handlers['apps:restore']({ fullName: 'clipchamp_1.0_x64__abc' });
+    expect(ok2).toEqual({ ok: true, data: { restored: true, storeOpened: false } });
+  });
+});
+
+describe('placar de FPS', () => {
+  it('medir exige sessão e valida o nome e os tempos (a tela não escolhe programa, pasta nem argumentos)', async () => {
+    expect((await handlers['fps:measure']({ label: 'Antes' })).ok).toBe(false);
+    await signUp();
+    expect((await handlers['fps:measure']({ label: '   ' })).ok).toBe(false);
+    expect((await handlers['fps:measure']({ label: 'Antes', seconds: 5000 })).ok).toBe(false);
+    expect((await handlers['fps:measure']({ label: 'Antes', exe: 'C:\\x.exe' } as never)).ok).toBe(true);
+    expect(fps.measure).toHaveBeenLastCalledWith(expect.any(String), { label: 'Antes', seconds: 60, delay: 10 });
+  });
+
+  it('salvar o placar vazio é recusado; abrir junta o arquivo; cancelar a escolha não muda nada', async () => {
+    await signUp();
+    expect((await handlers['fps:export'](undefined)).ok).toBe(false);
+    expect(fpsFiles.save).not.toHaveBeenCalled();
+    fps.exportFile.mockReturnValueOnce({ mago: 'placar-fps', v: 1, results: [{ id: 'aaaaaaaa-0000', label: 'Antes', at: 1, app: 'Game.exe', frames: 6000, seconds: 60, avgFps: 100, low1Fps: 70, low01Fps: 50, medianMs: 10, p99Ms: 14.3 }] });
+    expect(await handlers['fps:export'](undefined)).toEqual({ ok: true, data: { saved: true, path: 'C:\\placar.json' } });
+    expect(await handlers['fps:import'](undefined)).toMatchObject({ ok: true, data: { added: 2 } });
+    expect(fps.importFile).toHaveBeenLastCalledWith(expect.any(String), { mago: 'placar-fps' });
+    fpsFiles.open.mockResolvedValueOnce({ canceled: true });
+    expect(await handlers['fps:import'](undefined)).toMatchObject({ ok: true, data: { added: 0 } });
+    expect(fps.importFile).toHaveBeenCalledTimes(1);
+  });
+
+  it('apagar só aceita um id', async () => {
+    await signUp();
+    expect((await handlers['fps:delete']({ id: '../x' })).ok).toBe(false);
+    expect((await handlers['fps:delete']({ id: 'aaaaaaaa-0000' })).ok).toBe(true);
   });
 });

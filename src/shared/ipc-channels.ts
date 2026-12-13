@@ -26,7 +26,9 @@ import type {
   TempScan,
   UninstallStart
 } from './cleanup';
+import type { FpsMeasureInput, FpsResult, FpsState } from './fps';
 import type { MediaLinkInput, MediaState } from './install-media';
+import type { WindowsAppsRemoveInput, WindowsAppsRemoveResult, WindowsAppsRestoreInput, WindowsAppsScan } from './windows-apps';
 import type { OnboardingFinishRequest, OnboardingState } from './onboarding';
 import type {
   ChangeRecord,
@@ -217,6 +219,12 @@ export interface IpcContract {
   'cleanup:leftovers': { req: ProgramKeyInput; res: Leftover[] };
   /** Remove as sobras escolhidas: pastas para a Lixeira, chaves com backup. */
   'cleanup:leftovers-clean': { req: LeftoversCleanInput; res: LeftoversCleanResult };
+  /** Apps do Windows (Etapa 4): os do catálogo instalados nesta conta e os que ela já removeu pelo Mago. Somente leitura. */
+  'apps:scan': { req: void; res: WindowsAppsScan };
+  /** Remove os apps escolhidos, só desta conta, depois da confirmação. */
+  'apps:remove': { req: WindowsAppsRemoveInput; res: WindowsAppsRemoveResult };
+  /** Reinstala um app que esta conta removeu (registra de novo; se o Windows já apagou o pacote, abre a página na Microsoft Store). */
+  'apps:restore': { req: WindowsAppsRestoreInput; res: { restored: boolean; storeOpened: boolean } };
 
   /* Instalação limpa: Rufus fixado (hash conferido) e as páginas oficiais da Microsoft. O andamento chega por `media:progress`. */
   'media:state': { req: void; res: MediaState };
@@ -227,6 +235,16 @@ export interface IpcContract {
   'media:open-rufus': { req: void; res: { opened: boolean } };
   'media:open-folder': { req: void; res: { opened: boolean } };
   'media:open-link': { req: MediaLinkInput; res: { opened: boolean } };
+
+  /* Placar de FPS: mede com o PresentMon (somente leitura) enquanto a pessoa joga. O andamento chega por `fps:progress`. */
+  'fps:state': { req: void; res: FpsState };
+  /** Baixa o PresentMon (hash conferido) se preciso, espera a contagem, mede e guarda o resumo. Pede administrador. */
+  'fps:measure': { req: FpsMeasureInput; res: FpsResult };
+  'fps:delete': { req: { id: string }; res: FpsState };
+  /** Salva o placar num arquivo escolhido pela pessoa (para levar para depois da formatação). */
+  'fps:export': { req: void; res: { saved: boolean; path: string | null } };
+  /** Lê um arquivo de placar escolhido pela pessoa e junta as medições que ainda não estão nesta conta. */
+  'fps:import': { req: void; res: { added: number; state: FpsState } };
 }
 
 export type IpcChannel = keyof IpcContract;
@@ -240,6 +258,7 @@ export interface IpcEvents {
   'updates:upgrade-progress': UpgradeRun;
   'extreme:progress': ExtremeState;
   'media:progress': MediaState;
+  'fps:progress': FpsState;
 }
 
 export type IpcEventChannel = keyof IpcEvents;
@@ -335,16 +354,24 @@ export const IPC_CHANNELS = [
   'cleanup:program-status',
   'cleanup:leftovers',
   'cleanup:leftovers-clean',
+  'apps:scan',
+  'apps:remove',
+  'apps:restore',
   'media:state',
   'media:download-rufus',
   'media:download-iso',
   'media:cancel-iso',
   'media:open-rufus',
   'media:open-folder',
-  'media:open-link'
+  'media:open-link',
+  'fps:state',
+  'fps:measure',
+  'fps:delete',
+  'fps:export',
+  'fps:import'
 ] as const satisfies readonly IpcChannel[];
 
-export const IPC_EVENT_CHANNELS = ['scan:progress', 'exec:progress', 'monitor:sample', 'monitor:state', 'updates:upgrade-progress', 'extreme:progress', 'media:progress'] as const satisfies readonly IpcEventChannel[];
+export const IPC_EVENT_CHANNELS = ['scan:progress', 'exec:progress', 'monitor:sample', 'monitor:state', 'updates:upgrade-progress', 'extreme:progress', 'media:progress', 'fps:progress'] as const satisfies readonly IpcEventChannel[];
 
 /** Canais que podem ser chamados sem sessão iniciada. */
 export const PUBLIC_CHANNELS: ReadonlySet<IpcChannel> = new Set<IpcChannel>([

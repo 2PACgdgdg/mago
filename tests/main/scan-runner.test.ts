@@ -159,6 +159,7 @@ describe('scripts do projeto', () => {
       'extreme-facts.ps1',
       'extreme-tweaks.ps1',
       'monitor-sampler.ps1',
+      'tool-apps.ps1',
       'tool-close-apps.ps1',
       'tool-devices.ps1',
       'tool-programs.ps1'

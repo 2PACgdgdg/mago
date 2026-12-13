@@ -354,3 +354,103 @@
   font-size: 0.92rem;
   line-height: 1.5;
 }
+
+/* Placar de FPS: o formulário em uma linha, a contagem bem visível e a comparação com os números grandes (o que importa na tela). */
+.fps-measure {
+  display: grid;
+  gap: 14px;
+}
+.fps-measure h2 {
+  font-size: 17px;
+}
+.fps-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 24px;
+}
+.fps-form .field {
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+.fps-duration {
+  display: grid;
+  gap: 6px;
+}
+.fps-duration-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.fps-how {
+  margin: 0;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 4px;
+  max-width: 72ch;
+  color: var(--text-2);
+}
+.fps-status {
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.fps-last strong {
+  font-weight: 600;
+}
+
+.fps-compare {
+  display: grid;
+  gap: 14px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.fps-compare h2 {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.fps-cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px 32px;
+  margin: 0;
+}
+.fps-metric {
+  display: grid;
+  gap: 4px;
+}
+.fps-metric dt {
+  font-size: 13.5px;
+  color: var(--text-3);
+}
+.fps-metric dd {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+}
+.fps-before {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--text-3);
+}
+.fps-arrow {
+  color: var(--text-3);
+}
+.fps-after {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.fps-metric[data-tone='up'] .fps-after {
+  color: var(--ok);
+}
+.fps-avg {
+  color: var(--text);
+}

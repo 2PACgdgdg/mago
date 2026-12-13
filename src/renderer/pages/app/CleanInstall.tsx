@@ -171,6 +171,10 @@ export function CleanInstall() {
                 <li>Documentos, fotos, vídeos e a Área de Trabalho.</li>
                 <li>Saves de jogos que não ficam na nuvem (confira na pasta Documentos e em Jogos Salvos).</li>
                 <li>Senhas e favoritos do navegador: entre na conta do navegador para sincronizar.</li>
+                <li>
+                  O seu FPS de hoje: meça no <Link to="/app/placar">Placar de FPS</Link> e salve o placar num arquivo, junto com o backup. Depois da formatação, você
+                  abre o arquivo e compara.
+                </li>
               </ul>
             </div>
           </li>
@@ -389,10 +393,14 @@ export function CleanInstall() {
             <h2>Otimizar</h2>
             <div className="step-body">
               <p>Na tela inicial, use Otimizar agora. Ele aplica o que faltar e, por último, o papel de parede do Mago.</p>
+              <p>Para ver a diferença: no Placar de FPS, abra o placar que você salvou antes de formatar e meça de novo, no mesmo jogo e na mesma cena.</p>
             </div>
             <div className="row">
               <Link className="btn btn-secondary" to="/app">
                 Ir para a tela inicial
+              </Link>
+              <Link className="btn btn-ghost" to="/app/placar">
+                Abrir o Placar de FPS
               </Link>
             </div>
           </li>

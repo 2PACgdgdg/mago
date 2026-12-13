@@ -37,6 +37,10 @@ import type { NetworkApi } from '../net/network-service';
 import type { PatchNotesApi } from '../patchnotes/service';
 import type { ExtremeApi } from '../extreme/service';
 import type { AdminApi } from '../auth/admin';
+import type { RemovedRecord, WindowsAppsApi } from '../tools/windows-apps';
+import { windowsAppsRemoveSchema, windowsAppsRestoreSchema } from '@shared/windows-apps';
+import { fpsIdSchema, fpsMeasureSchema } from '@shared/fps';
+import type { FpsApi } from '../fps/service';
 import { adminUnlockSchema } from '@shared/admin';
 import type { UpdatesApi } from '../updates/service';
 import type { UserDataService } from '../privacy/user-data';
@@ -60,12 +64,18 @@ export interface HandlerDeps {
   extreme: ExtremeApi;
   /** Acesso de administrador (o dono): libera a receita exata do Mago Tweaks no Modo Extremo. */
   admin: AdminApi;
+  /** Apps do Windows (Etapa 4) e o registro, por conta, dos que a pessoa removeu. */
+  apps: WindowsAppsApi;
+  removedApps: { list(userId: string): RemovedRecord[]; add(userId: string, records: readonly RemovedRecord[]): void; remove(userId: string, fullName: string): void };
   /** Modo Jogo: fecha navegadores e apps que pesam (menos os de conversa). */
   boost: GameBoostApi;
   /** Limpeza: temporários, dispositivos fantasmas e programas. */
   cleanup: CleanupApi;
   /** Instalação limpa: Rufus e as páginas oficiais da Microsoft. */
   media: InstallMediaApi;
+  /** Placar de FPS (PresentMon) e o arquivo do placar, salvo e aberto por diálogo do Windows. */
+  fps: FpsApi;
+  fpsFiles: { save(json: string): Promise<{ saved: boolean; path: string | null }>; open(): Promise<{ canceled: true } | { canceled: false; data: unknown }> };
   /** "Manter-me conectado": a sessão que sobrevive ao fechamento do app (Fase 11). */
   remembered: RememberedSessionsApi;
   onboarding: OnboardingApi;
@@ -97,7 +107,7 @@ function parse<S extends z.ZodType>(schema: S, payload: unknown): Result<z.outpu
  * Cada handler valida a entrada, confere a sessão e nunca deixa um erro interno vazar.
  */
 export function createHandlers(deps: HandlerDeps): Handlers {
-  const { auth, session, userData, scan, engine, exec, tutorials, monitor, network, patchNotes, updates, remembered, onboarding, extreme, boost, cleanup, media, admin } = deps;
+  const { auth, session, userData, scan, engine, exec, tutorials, monitor, network, patchNotes, updates, remembered, onboarding, extreme, boost, cleanup, media, admin, apps, removedApps, fps } = deps;
   /** Alterações avulsas (limpeza, desinstalar) esperam a análise e a otimização terminarem. */
   const busyReason = (): string | null =>
     scan.isRunning() ? 'Há uma análise em andamento. Espere terminar.' : exec.isBusy() ? 'Há uma otimização em andamento. Espere terminar.' : null;
@@ -468,6 +478,44 @@ export function createHandlers(deps: HandlerDeps): Handlers {
 
     'admin:owner-on': authed('admin:owner-on', async (_payload, userId) => admin.ownerOn(userId)),
 
+    // Apps do Windows: a tela manda só ids do catálogo (remover) e o nome de um app que ESTA conta removeu (reinstalar).
+    'apps:scan': authed('apps:scan', async (_payload, userId) => {
+      const installed = await apps.scan();
+      if (!installed.ok) return installed;
+      const removed = removedApps.list(userId).map(({ location: _l, ...r }) => r);
+      return ok({ installed: installed.data, removed });
+    }),
+
+    'apps:remove': authed('apps:remove', async (payload, userId) => {
+      const input = parse(windowsAppsRemoveSchema, payload);
+      if (!input.ok) return input;
+      const busy = busyReason();
+      if (busy) return fail('BUSY', busy);
+      const r = await apps.remove(input.data.ids);
+      if (!r.ok) return r;
+      removedApps.add(userId, r.data.records);
+      return ok(r.data.result);
+    }),
+
+    'apps:restore': authed('apps:restore', async (payload, userId) => {
+      const input = parse(windowsAppsRestoreSchema, payload);
+      if (!input.ok) return input;
+      const record = removedApps.list(userId).find((r) => r.fullName === input.data.fullName);
+      if (!record) return fail('NOT_FOUND', 'Este app não foi removido por esta conta pelo Mago.');
+      const r = await apps.restore(record);
+      if (!r.ok) return r;
+      if (r.data.restored) {
+        removedApps.remove(userId, record.fullName);
+        return ok({ restored: true, storeOpened: false });
+      }
+      // o Windows já apagou o pacote: a página oficial do app na Microsoft Store
+      if (r.data.notStaged && /^[A-Za-z0-9._-]{3,120}$/.test(record.family)) {
+        await deps.openExternal(`ms-windows-store://pdp/?PFN=${record.family}`);
+        return ok({ restored: false, storeOpened: true });
+      }
+      return fail('INTERNAL', 'Não foi possível reinstalar este app.');
+    }),
+
     // Modo Jogo: só ids do catálogo fixo; nada de administrador (só processos da sessão de quem usa o PC).
     'boost:scan': authed('boost:scan', async () => boost.scan()),
 
@@ -547,6 +595,33 @@ export function createHandlers(deps: HandlerDeps): Handlers {
       const input = parse(mediaLinkSchema, payload);
       if (!input.ok) return input;
       return media.openLink(input.data.link);
+    }),
+
+    // Placar de FPS: a tela manda só o nome e os tempos; o PresentMon, os argumentos e as pastas são do processo principal.
+    'fps:state': authed('fps:state', async (_payload, userId) => ok(await fps.state(userId))),
+
+    'fps:measure': authed('fps:measure', async (payload, userId) => {
+      const input = parse(fpsMeasureSchema, payload);
+      if (!input.ok) return input;
+      return fps.measure(userId, input.data);
+    }),
+
+    'fps:delete': authed('fps:delete', async (payload, userId) => {
+      const input = parse(fpsIdSchema, payload);
+      if (!input.ok) return input;
+      return ok(await fps.remove(userId, input.data.id));
+    }),
+
+    'fps:export': authed('fps:export', async (_payload, userId) => {
+      const file = fps.exportFile(userId);
+      if (file.results.length === 0) return fail('VALIDATION', 'Ainda não há medições para salvar.');
+      return ok(await deps.fpsFiles.save(JSON.stringify(file, null, 2)));
+    }),
+
+    'fps:import': authed('fps:import', async (_payload, userId) => {
+      const picked = await deps.fpsFiles.open();
+      if (picked.canceled) return ok({ added: 0, state: await fps.state(userId) });
+      return fps.importFile(userId, picked.data);
     }),
 
     'oc:guide': authed('oc:guide', async (_payload, userId) => engine.overclockGuide(userId)),
