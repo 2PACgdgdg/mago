@@ -133,8 +133,8 @@ describe('análise do computador de referência (AMD Ryzen 9 7900X + RTX 5060, A
     const names = scan.startup.map((s) => `${s.name}|${s.location}`);
     expect(new Set(names).size).toBe(names.length);
     expect(scan.startup.find((s) => s.name === 'OneDriveSetup')?.location).toBe('HKU\\(conta de sistema)\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run');
-    const discord = scan.startup.find((s) => s.name === 'Discord');
-    expect(discord?.exePath).toBe('%USERPROFILE%\\AppData\\Local\\Discord\\Update.exe');
+    const discord = scan.startup.find((s) => s.name === 'Chat App');
+    expect(discord?.exePath).toBe('%USERPROFILE%\\AppData\\Local\\ChatApp\\Update.exe');
     expect(discord?.location.startsWith('HKCU\\')).toBe(true);
     expect(discord?.enabled).toBe(false);
     expect(JSON.stringify(scan)).not.toMatch(/tester|S-1-5-21/i);

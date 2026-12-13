@@ -280,9 +280,9 @@ describe('armazenamento e inicialização', () => {
     const r = rec(plan, 'startup.review');
     const optional = r?.items.filter((i) => !i.protected).map((i) => i.label);
     const protectedNames = r?.items.filter((i) => i.protected).map((i) => i.label);
-    expect(optional).toEqual(expect.arrayContaining(['Logitech G Hub', 'TeamSpeak']));
-    expect(protectedNames).toEqual(expect.arrayContaining(['Open-Shell Start Menu', 'Riot Vanguard']));
-    expect(optional).not.toContain('Riot Vanguard');
+    expect(optional).toEqual(expect.arrayContaining(['Mouse Utility', 'Voice Chat']));
+    expect(protectedNames).toEqual(expect.arrayContaining(['Classic Shell Menu', 'Anti-Cheat Tray']));
+    expect(optional).not.toContain('Anti-Cheat Tray');
     expect(r?.what).toMatch(/Configurações > Aplicativos > Inicialização/);
   });
 
