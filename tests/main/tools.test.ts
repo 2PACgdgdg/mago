@@ -9,7 +9,7 @@ import { FIDO_DOWNLOAD, MEDIA_LINKS, RUFUS_DOWNLOADS, bootMenuKey, isMicrosoftIs
 import type { InstallMediaDeps } from '../../src/main/tools/install-media';
 import { GameBoostService, reopenablePath } from '../../src/main/tools/game-boost';
 import { CleanupService, toHex } from '../../src/main/tools/cleanup';
-import { InstallMediaService, detectArch } from '../../src/main/tools/install-media';
+import { InstallMediaService, detectArch, releaseOf } from '../../src/main/tools/install-media';
 import type { ChangeOutcome, StepRunner } from '../../src/main/actions/step-runner';
 import type { ScriptResult } from '../../src/main/actions/script-result';
 import { parseScriptResult } from '../../src/main/actions/script-result';
@@ -410,7 +410,9 @@ describe.skipIf(!onWindows)('leitura real deste computador (nada é alterado)', 
 
 /* ───────── Instalação limpa: a ISO oficial, automática e conferida ───────── */
 
-const ISO_URL = 'https://software.download.prss.microsoft.com/dbazure/Win11_26H2_BrazilianPortuguese_x64.iso?t=abc&e=123';
+// o formato que a Microsoft devolveu num pedido real (2026-12-13)
+const ISO_URL = 'https://software.download.prss.microsoft.com/dbazure/Windows11_Client_x64_pt-br_26300_9457.iso?t=abc&e=123&P1=x';
+const ISO_FILE = 'Windows11_Client_x64_pt-br_26300_9457.iso';
 const MS_HASH = 'd9ac87c1e9e47e0eb34eed443e5691c31781074e67608a51aee50d7c7039f684';
 const MS_PAGE = `<table><tr><td>English 64-bit</td><td>${'A'.repeat(64)}</td></tr><tr><td>Brazilian Portuguese 64-bit</td><td>${MS_HASH.toUpperCase()}</td></tr></table>`;
 
@@ -458,18 +460,25 @@ describe('Instalação limpa: ISO do Windows', () => {
     const deps = mediaDeps();
     const svc = new InstallMediaService(deps);
     const r = await svc.downloadIso();
-    expect(r.ok && r.data.iso).toMatchObject({ status: 'done', verified: true, release: '26H2', fileName: 'Win11_26H2_BrazilianPortuguese_x64.iso' });
+    expect(r.ok && r.data.iso).toMatchObject({ status: 'done', verified: true, release: '26H2', fileName: ISO_FILE });
     const args = (deps.runFido as ReturnType<typeof vi.fn>).mock.calls[0]![1] as string[];
     expect(args).toEqual(['-Win', 'Windows 11', '-Rel', 'Latest', '-Ed', 'Home/Pro', '-Lang', 'Brazilian Portuguese', '-Arch', 'x64', '-GetUrl']);
     const spec = (deps.downloadLarge as ReturnType<typeof vi.fn>).mock.calls[0]![0];
-    expect(spec).toMatchObject({ url: ISO_URL, fileName: 'Win11_26H2_BrazilianPortuguese_x64.iso', expectedSha256: MS_HASH });
+    expect(spec).toMatchObject({ url: ISO_URL, fileName: ISO_FILE, expectedSha256: MS_HASH });
     expect(spec.isAllowed('https://example.com/x.iso')).toBe(false);
     // com a ISO pronta, o Rufus abre com ela escolhida
     const rufusHash = RUFUS_DOWNLOADS.x64.sha256;
     const svc2 = new InstallMediaService({ ...deps, sha256Of: async (f: string) => (f.endsWith(RUFUS_DOWNLOADS.x64.fileName) ? rufusHash : null) });
     await svc2.downloadIso();
     expect((await svc2.openRufus()).ok).toBe(true);
-    expect(deps.launch).toHaveBeenCalledWith(path.join('C:\\dl', RUFUS_DOWNLOADS.x64.fileName), `--iso "${path.join('C:\\dl', 'Win11_26H2_BrazilianPortuguese_x64.iso')}"`);
+    expect(deps.launch).toHaveBeenCalledWith(path.join('C:\\dl', RUFUS_DOWNLOADS.x64.fileName), `--iso "${path.join('C:\\dl', ISO_FILE)}"`);
+  });
+
+  it('entende os dois formatos de nome da ISO (o antigo com a versão e o atual com o build)', () => {
+    expect(releaseOf('Win11_26H2_BrazilianPortuguese_x64.iso')).toBe('26H2');
+    expect(releaseOf(ISO_FILE)).toBe('26H2');
+    expect(releaseOf('Windows11_Client_x64_en-us_26200_8457.iso')).toBe('25H2');
+    expect(releaseOf('Windows11_Client_x64_en-us_29999_1.iso')).toBe('build 29999');
   });
 
   it('se a Microsoft recusar o pedido automático, diz isso e não baixa nada (o Mago não contorna)', async () => {

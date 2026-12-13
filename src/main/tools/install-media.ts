@@ -60,7 +60,11 @@ export interface InstallMediaDeps {
 /** Uma ISO do Windows 11 tem ~7 GB; o Mago pede folga para o arquivo parcial e o sistema. */
 const MIN_FREE_BYTES = 9 * 1024 ** 3;
 const MAX_ISO_BYTES = 12 * 1024 ** 3;
-const ISO_NAME_RE = /^Win1[01]_[A-Za-z0-9_.-]+\.iso$/i;
+/**
+ * Nomes que a Microsoft usa para a ISO: o antigo (Win11_26H2_BrazilianPortuguese_x64.iso) e o atual, com o build
+ * (Windows11_Client_x64_pt-br_26300_9457.iso, visto num pedido real em 2026-12-13).
+ */
+const ISO_NAME_RE = /^(Win1[01]|Windows1[01])_[A-Za-z0-9_.-]+\.iso$/i;
 
 export class InstallMediaService {
   private busy = false;
@@ -285,9 +289,15 @@ export class InstallMediaService {
   }
 }
 
-/** "Win11_26H2_BrazilianPortuguese_x64.iso" → "26H2". */
-function releaseOf(fileName: string): string | null {
-  return /_(\d{2}H\d)_/i.exec(fileName)?.[1]?.toUpperCase() ?? null;
+/** Build do Windows → versão (a ISO atual traz o build no nome, a antiga trazia a versão). */
+const RELEASE_BY_BUILD: Readonly<Record<string, string>> = { '19045': '22H2', '22631': '23H2', '26100': '24H2', '26200': '25H2', '26300': '26H2', '28000': '26H1' };
+
+/** "Win11_26H2_BrazilianPortuguese_x64.iso" → "26H2"; "Windows11_Client_x64_pt-br_26300_9457.iso" → "26H2". */
+export function releaseOf(fileName: string): string | null {
+  const named = /_(\d{2}H\d)_/i.exec(fileName)?.[1];
+  if (named) return named.toUpperCase();
+  const build = /_(\d{5})_\d+\.iso$/i.exec(fileName)?.[1];
+  return build ? (RELEASE_BY_BUILD[build] ?? `build ${build}`) : null;
 }
 
 export interface InstallMediaApi {

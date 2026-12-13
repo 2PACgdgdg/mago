@@ -15,7 +15,7 @@ import {
 } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ACTION_CATALOG } from '../../src/main/actions/catalog';
 import { parseScriptResult, type ScriptResult } from '../../src/main/actions/script-result';
 import { powershellPath } from '../../src/main/scan/runner';
@@ -84,8 +84,8 @@ describe('política estática de TODOS os scripts', () => {
   it.each(allScripts)('%s: nada de execução dinâmica, download, rede nem código embutido', (file) => {
     const text = code(file);
     // Add-Type só existe nos scripts da aceleração do mouse e dos efeitos visuais (chamadas fixas conferidas nos testes de cada etapa), no
-    // do papel de parede (a interface COM IDesktopWallpaper documentada) e, no desinstalador, só para CARREGAR o assembly do Visual Basic
-    // (que manda pastas para a Lixeira): nenhum código novo é compilado ali.
+    // do papel de parede (a interface COM IDesktopWallpaper documentada e uma chamada fixa a SystemParametersInfo, conferidas abaixo) e,
+    // no desinstalador, só para CARREGAR o assembly do Visual Basic (que manda pastas para a Lixeira): nenhum código novo é compilado ali.
     const addTypeAllowed = file === 'action-mouse-accel.ps1' || file === 'action-visual-effects.ps1' || file === 'action-wallpaper.ps1';
     if (file === 'tool-programs.ps1') {
       const addTypes = [...text.matchAll(/Add-Type\b/gi)].length;
@@ -160,6 +160,24 @@ describe('política estática de TODOS os scripts', () => {
       expect(src(file), file).toMatch(registry.doc);
     }
     expect(src(file), file).toMatch(/https:\/\/(learn|support)\.microsoft\.com\//);
+  });
+
+  it('papel de parede: um único Add-Type, e a única chamada nativa fora do IDesktopWallpaper é SPI_SETDESKWALLPAPER com opções fixas, só no revert', () => {
+    const text = code('action-wallpaper.ps1');
+    expect([...text.matchAll(/Add-Type/g)]).toHaveLength(1);
+    expect([...text.matchAll(/DllImport/g)]).toHaveLength(1);
+    expect(text).toContain('[DllImport("user32.dll", EntryPoint = "SystemParametersInfoW", CharSet = CharSet.Unicode, SetLastError = true)]');
+    expect(text).toContain('static extern bool SystemParametersInfo(uint uiAction, uint uiParam, string pvParam, uint fWinIni);');
+    // a ação e as opções são constantes do C#: nada que venha da linha de comando escolhe outra ação do SystemParametersInfo
+    expect(text).toContain('const uint SPI_SETDESKWALLPAPER = 0x14;');
+    expect(text).toContain('const uint SPIF_UPDATEINIFILE = 0x01;');
+    expect(text).toContain('const uint SPIF_SENDCHANGE = 0x02;');
+    expect(text).toContain('return SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, path, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE) ? 0 : Marshal.GetLastWin32Error();');
+    for (const m of text.matchAll(/SystemParametersInfo\((?!uint )[^)]*\)/g)) expect(m[0]).toMatch(/^SystemParametersInfo\(SPI_SETDESKWALLPAPER\b/);
+    // chamada uma vez só, no ramo do revert (depois do -RestoreHex), e nunca no apply
+    const calls = [...text.matchAll(/\[MagoWallpaper\.Profile\]::SetDeskWallpaper\(/g)];
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.index!).toBeGreaterThan(text.indexOf("kind = 'missing-restore'"));
   });
 
   it.each(actionScripts)('%s: os parâmetros são validados e o modo "check" existe', (file) => {
@@ -307,6 +325,53 @@ describe.skipIf(!onWindows)('-DryRun: mostra o comando exato e NÃO altera o Win
       expect(r.status, `${file} ${args.join(' ')}`).not.toBe(0);
       expect(r.stdout.trim(), `${file} ${args.join(' ')}`).toBe('');
     }
+  });
+
+  describe('papel de parede: o revert só grava o perfil (SystemParametersInfo) quando todos os monitores tinham o mesmo arquivo', () => {
+    const SPI = 'SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, papel de parede anterior, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE)';
+    const ALL = 'IDesktopWallpaper.SetWallpaper(todos os monitores, papel de parede anterior)';
+    // ids que nenhum monitor real tem: o script pula o SetWallpaper deles (monitor desconectado), o resultado não depende deste PC
+    const M1 = '\\\\?\\DISPLAY#MAGOTEST1#0&0&UID1';
+    const M2 = '\\\\?\\DISPLAY#MAGOTEST2#0&0&UID2';
+    let dir = '';
+    let a = '';
+    let b = '';
+    let transcoded = '';
+    beforeAll(() => {
+      dir = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'mago-wall-')));
+      a = path.join(dir, 'fundo a.png');
+      b = path.join(dir, 'fundo b.png');
+      transcoded = path.join(dir, 'TranscodedWallpaper');
+      for (const f of [a, b, transcoded]) writeFileSync(f, 'x');
+    });
+    afterAll(() => {
+      if (dir.includes('mago-wall-')) rmSync(dir, { recursive: true, force: true });
+    });
+
+    /** Sempre com -DryRun: nenhum papel de parede é aplicado de verdade neste teste. */
+    const dryRevert = (prev: { position: number | null; monitors: Array<{ monitor: string; wallpaper: string }> }) => {
+      const hex = Buffer.from(JSON.stringify(prev), 'utf8').toString('hex');
+      const r = runScript('action-wallpaper.ps1', ['-Mode', 'revert', '-RestoreHex', hex, '-DryRun']);
+      expect(r.dryRun).toBe(true);
+      expect(r.ok).toBe(true);
+      return r.commands;
+    };
+
+    it('mesmo arquivo em todos os monitores (ou o comum a todos): IDesktopWallpaper e, por último, SystemParametersInfo', () => {
+      const before = runScript('action-wallpaper.ps1', ['-Mode', 'check']).state;
+      expect(dryRevert({ position: 4, monitors: [{ monitor: M1, wallpaper: a }, { monitor: M2, wallpaper: a }] })).toEqual(['IDesktopWallpaper.SetPosition(4)', SPI]);
+      expect(dryRevert({ position: 2, monitors: [{ monitor: '', wallpaper: a }] })).toEqual([ALL, 'IDesktopWallpaper.SetPosition(2)', SPI]);
+      expect(runScript('action-wallpaper.ps1', ['-Mode', 'check']).state).toEqual(before);
+    });
+
+    it('um papel de parede por monitor, cor sólida, arquivo apagado ou a cópia do Windows: só o IDesktopWallpaper', () => {
+      expect(dryRevert({ position: 4, monitors: [{ monitor: M1, wallpaper: a }, { monitor: M2, wallpaper: b }] })).toEqual(['IDesktopWallpaper.SetPosition(4)']);
+      expect(dryRevert({ position: 4, monitors: [{ monitor: '', wallpaper: '' }] })).toEqual([ALL, 'IDesktopWallpaper.SetPosition(4)']);
+      const gone = path.join(dir, 'apagado.png');
+      expect(dryRevert({ position: 4, monitors: [{ monitor: M1, wallpaper: gone }, { monitor: M2, wallpaper: gone }] })).toEqual(['IDesktopWallpaper.SetPosition(4)']);
+      expect(dryRevert({ position: null, monitors: [{ monitor: '', wallpaper: transcoded }] })).toEqual([ALL]);
+      expect(dryRevert({ position: null, monitors: [{ monitor: '', wallpaper: 'fundo a.png' }] })).toEqual([ALL]); // caminho relativo
+    });
   });
 
   it('ponto de restauração: o comando é o documentado e nenhum ponto é criado', () => {

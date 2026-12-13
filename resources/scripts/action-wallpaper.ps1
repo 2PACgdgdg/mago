@@ -8,12 +8,17 @@
 #            monitores, com a imagem do Mago. A imagem e a copia que o app guarda na pasta de dados dele (variavel de
 #            ambiente MAGO_WALLPAPER, conferida aqui: caminho absoluto, arquivo "mago-wallpaper.jpg" e conteudo JPEG).
 #   revert - ALTERA: devolve a posicao e o papel de parede anterior de cada monitor (-RestoreHex: JSON em hexadecimal UTF-8,
-#            gerado pelo proprio Mago na leitura de antes).
+#            gerado pelo proprio Mago na leitura de antes). Quando TODOS os monitores tinham o mesmo arquivo (e ele ainda existe),
+#            chama tambem SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, <arquivo>, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE): o
+#            Windows grava o caminho no perfil do usuario (HKCU\Control Panel\Desktop, valor WallPaper), como o app Configuracoes
+#            faz. So o IDesktopWallpaper deixaria ali a copia Themes\TranscodedWallpaper, e o desfazer nao seria exato.
 # -DryRun  - nao altera nada; apenas informa as chamadas que faria.
 #
-# Interface documentada pela Microsoft (sem gravar no registro):
+# Interfaces documentadas pela Microsoft:
 # https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nn-shobjidl_core-idesktopwallpaper
-# Nao acessa a rede, nao grava arquivos, nao mexe no registro e nao usa Invoke-Expression.
+# https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-systemparametersinfoa (SPI_SETDESKWALLPAPER)
+# Nao acessa a rede, nao grava arquivos nem chaves do registro por conta propria (quem grava o perfil e o proprio Windows, nas
+# duas chamadas acima) e nao usa Invoke-Expression.
 #
 # Chamado por src/main/actions, que confere o hash SHA-256 deste arquivo antes de executa-lo.
 # Mantenha este arquivo somente em ASCII.
@@ -28,7 +33,8 @@ $ErrorActionPreference = 'Stop'
 
 $script:commands = @()
 
-# Chamadas fixas a IDesktopWallpaper (so os metodos ate GetPosition, na ordem da interface documentada).
+# Chamadas fixas a IDesktopWallpaper (so os metodos ate GetPosition, na ordem da interface documentada) e a SystemParametersInfo
+# (so SPI_SETDESKWALLPAPER, usado no revert).
 Add-Type -TypeDefinition @'
 using System;
 using System.Collections.Generic;
@@ -48,6 +54,18 @@ namespace MagoWallpaper {
     int GetPosition();
   }
   [ComImport, Guid("C2CF3110-460E-4fc1-B9D0-8A1C0C9CC4BD")] public class DesktopWallpaperClass { }
+  // Uma unica chamada nativa, com a acao e as opcoes fixas: SPI_SETDESKWALLPAPER com SPIF_UPDATEINIFILE | SPIF_SENDCHANGE.
+  public static class Profile {
+    const uint SPI_SETDESKWALLPAPER = 0x14;
+    const uint SPIF_UPDATEINIFILE = 0x01;
+    const uint SPIF_SENDCHANGE = 0x02;
+    [DllImport("user32.dll", EntryPoint = "SystemParametersInfoW", CharSet = CharSet.Unicode, SetLastError = true)]
+    static extern bool SystemParametersInfo(uint uiAction, uint uiParam, string pvParam, uint fWinIni);
+    // 0 quando deu certo; senao, o codigo de erro do Windows.
+    public static int SetDeskWallpaper(string path) {
+      return SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, path, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE) ? 0 : Marshal.GetLastWin32Error();
+    }
+  }
   public static class Wall {
     static IDesktopWallpaper W() { return (IDesktopWallpaper)new DesktopWallpaperClass(); }
     static string Take(IntPtr p) { if (p == IntPtr.Zero) return ""; string s = Marshal.PtrToStringUni(p); Marshal.FreeCoTaskMem(p); return s ?? ""; }
@@ -131,6 +149,23 @@ function ConvertFrom-Hex([string]$Hex) {
     return [System.Text.Encoding]::UTF8.GetString($bytes)
 }
 
+# O papel de parede que TODOS os monitores do estado anterior tinham, se for um arquivo que ainda existe; senao, $null
+# (cor solida, um papel de parede por monitor, arquivo apagado ou a copia que o proprio Windows faz).
+function Get-CommonWallpaper($Monitors) {
+    $paths = @($Monitors | ForEach-Object { "$($_.wallpaper)" })
+    if ($paths.Count -eq 0) { return $null }
+    $first = $paths[0]
+    if (-not $first) { return $null }
+    foreach ($p in $paths) { if ($p -ne $first) { return $null } }
+    try {
+        if (-not [System.IO.Path]::IsPathRooted($first)) { return $null }
+        if (-not (Test-Path -LiteralPath $first -PathType Leaf)) { return $null }
+        # Se o perfil ja apontava para a copia do Windows (Themes\TranscodedWallpaper), ela nao serve de origem para ela mesma.
+        if ([System.IO.Path]::GetFileName($first) -eq 'TranscodedWallpaper') { return $null }
+    } catch { return $null }
+    return $first
+}
+
 # Sem "exit": o resultado precisa ser gravado no fim.
 function Invoke-Main {
     if ($Mode -eq 'check') {
@@ -160,6 +195,17 @@ function Invoke-Main {
         if ($null -ne $prev.position) {
             $script:commands += ('IDesktopWallpaper.SetPosition(' + [int]$prev.position + ')')
             if (-not $DryRun) { [MagoWallpaper.Wall]::SetPos([int]$prev.position) }
+        }
+        # O IDesktopWallpaper devolve a imagem, mas deixa o valor WallPaper do perfil apontando para Themes\TranscodedWallpaper. Com o
+        # mesmo arquivo em todos os monitores, SystemParametersInfo grava o caminho original no perfil, como o app Configuracoes faz.
+        # Com um papel de parede por monitor, fica so o IDesktopWallpaper (essa chamada poria a mesma imagem em todos).
+        $common = Get-CommonWallpaper @($prev.monitors)
+        if ($common) {
+            $script:commands += 'SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, papel de parede anterior, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE)'
+            if (-not $DryRun) {
+                $err = [MagoWallpaper.Profile]::SetDeskWallpaper($common)
+                if ($err -ne 0) { throw ('SystemParametersInfo(SPI_SETDESKWALLPAPER) falhou (erro ' + $err + ').') }
+            }
         }
     }
     return [ordered]@{ ok = $true; isElevated = $false; state = (Get-State) }

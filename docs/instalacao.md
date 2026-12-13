@@ -25,23 +25,23 @@ Get-FileHash .\Mago-Setup-0.1.0.exe -Algorithm SHA256
 Compare o resultado com o hash informado por quem lhe entregou o instalador. O build atual tem tudo das Fases 0 a 11 e das Etapas 1 a
 3, o **Modo Extremo** com a receita adaptada a cada PC (a exata só para administrador), a **Fase 14** (identidade nova, Modo Jogo,
 Limpeza, Ajustes de vídeo e papel de parede) e a **Instalação limpa em duas partes**, com a ISO oficial baixada e conferida. É o
-`Mago-Setup-0.1.0.exe`, 104,6 MB, **não assinado**, **sem acesso de administrador**, gerado em 2026-12-13 e publicado em
+`Mago-Setup-0.1.1.exe`, 104,6 MB, **não assinado**, **sem acesso de administrador**, gerado em 2026-12-13 e publicado em
 [Releases](https://github.com/2PACgdgdg/mago/releases):
 
 ```
-ef6edce601b57c3afe72d821eb39feee353ee1d326e5f5bdb101a5147d232d66
+d2ec943004e6faf7dee55a92f7860323af7e06feadcbc836fb504f3901e08723
 ```
 
-Os builds anteriores eram `429e36d8…e64c` (Fase 14, 2026-11-30), `02c636c9…20ce0` (Etapas 1 a 3, 2026-11-17) e `2752596b…131c` (só a Etapa 1, 2026-10-13).
+A 0.1.1 corrige a 0.1.0 (`ef6edce6…2d66`, do mesmo dia): num pedido real, a Microsoft devolveu a ISO com um nome novo (`Windows11_Client_x64_pt-br_26300_9457.iso`) que a 0.1.0 recusava, e o download automático da ISO não seguia. Os builds anteriores eram `429e36d8…e64c` (Fase 14, 2026-11-30), `02c636c9…20ce0` (Etapas 1 a 3, 2026-11-17) e `2752596b…131c` (só a Etapa 1, 2026-10-13).
 
 O que foi conferido **neste** build:
 
 - `npm run verify:installer` extraiu o instalador **sem instalar** e achou os mesmos 48 arquivos do app testado, com conteúdo idêntico
   (inclusive os 27 scripts PowerShell, a arte do papel de parede e o `app.asar`).
-- O app empacotado (`release\win-unpacked`, o mesmo conteúdo) passou no teste `npm run e2e:packaged` (72 de 72 verificações) e o app em
-  desenvolvimento passou no `npm run e2e` (340 de 340). Os dois rodaram numa **área de trabalho do Windows separada e invisível**, para não
+- O app empacotado (`release\win-unpacked`, o mesmo conteúdo) passou no teste `npm run e2e:packaged` (72 de 72 verificações, na 0.1.1) e o app em
+  desenvolvimento passou no `npm run e2e` (340 de 340, na 0.1.0; a 0.1.1 só muda a leitura do nome da ISO, coberta por teste unitário). Os dois rodaram numa **área de trabalho do Windows separada e invisível**, para não
   cobrir a tela de quem usava o computador.
-- **Este instalador foi instalado de verdade neste computador** (2026-12-13), por cima da versão de 2026-11-30: 48 de 48 arquivos
+- **A 0.1.0 foi instalada de verdade neste computador** (2026-12-13), por cima da versão de 2026-11-30: 48 de 48 arquivos
   idênticos ao app testado, uma só entrada em *Aplicativos instalados* e o `mago.db` com o mesmo SHA-256 antes e depois. A versão de
   2026-11-30 tinha sido instalada depois de **desinstalar** a de 2026-11-17: veja "Desinstalar e reinstalar (2026-11-30)", na seção "Teste real". Atualizar de uma versão com outro número (0.1.0 → 0.1.1)
   só foi feito com o instalador de antes da Fase 11 (SHA-256 `6bb49e22…83d2`).
