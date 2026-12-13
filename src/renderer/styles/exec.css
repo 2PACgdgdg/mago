@@ -1,0 +1,285 @@
+/* ───────── Execução, relatório e histórico (Fase 3) ───────── */
+.exec-item {
+  display: grid;
+  gap: 14px;
+}
+.exec-item[data-applicable='false'] {
+  opacity: 0.78;
+}
+.exec-item > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.exec-approve {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 10px;
+  align-items: start;
+  min-width: 0;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 19px;
+}
+.exec-approve input {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+.exec-approve input:disabled {
+  cursor: not-allowed;
+}
+.exec-approve .muted {
+  display: block;
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+.exec-approve .rec-tags {
+  font-size: 14px;
+}
+.exec-state {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+}
+.exec-state p {
+  margin: 0;
+}
+.exec-state > p[data-applicable='false'] strong {
+  color: var(--warn);
+}
+.exec-state > p[data-applicable='true'] strong {
+  color: var(--ok);
+}
+.exec-state .kv {
+  margin: 0;
+}
+.kv-row {
+  display: contents;
+}
+.exec-details > summary {
+  cursor: pointer;
+  color: var(--accent-hi);
+  font-family: var(--font);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.exec-details[open] > summary {
+  margin-bottom: 8px;
+}
+.exec-options {
+  display: grid;
+  gap: 14px;
+}
+.exec-options .toggle {
+  align-items: flex-start;
+}
+.exec-options .hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.script-viewer {
+  margin-top: 8px;
+}
+.script-src {
+  max-height: 360px;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  background: var(--bg-0);
+  color: var(--text-2);
+  font-family: var(--font-mono, ui-monospace, 'Cascadia Mono', Consolas, monospace);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre;
+  tab-size: 4;
+}
+
+/* confirmação final */
+.confirm-dialog {
+  overscroll-behavior: contain;
+  width: min(640px, calc(100vw - 48px));
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+  padding: 24px 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-l);
+  background: var(--bg-2);
+  color: var(--text);
+}
+.confirm-dialog:focus,
+.confirm-dialog:focus-visible {
+  outline: none;
+}
+.confirm-dialog::backdrop {
+  background: rgba(3, 3, 5, 0.84);
+}
+.confirm-dialog h2 {
+  margin: 0 0 12px;
+}
+.confirm-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.confirm-irreversible {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 10px;
+  align-items: start;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--danger);
+  border-radius: var(--r-m);
+  background: var(--danger-dim);
+  cursor: pointer;
+}
+.confirm-irreversible input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--danger);
+}
+.confirm-caution {
+  border-color: var(--warn);
+  background: var(--warn-dim);
+}
+.confirm-caution input {
+  accent-color: var(--warn);
+}
+.confirm-actions {
+  margin-top: 18px;
+  justify-content: flex-end;
+}
+/* Quando a janela é mais alta que a tela e rola, os botões continuam à vista, grudados no fim dela (a margem negativa cancela o preenchimento da janela). */
+.confirm-dialog .confirm-actions {
+  position: sticky;
+  bottom: -24px;
+  z-index: 1;
+  margin: 18px -26px -24px;
+  padding: 14px 26px 18px;
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+
+/* uma execução */
+.run-head {
+  display: grid;
+  gap: 12px;
+}
+.run-change {
+  display: grid;
+  gap: 12px;
+}
+.run-change > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.run-change > header h3 {
+  margin: 0;
+}
+.run-change[data-status='failed'],
+.run-change[data-status='revert-failed'],
+.run-change[data-status='declined'] {
+  border-color: rgba(245, 165, 36, 0.35);
+}
+.run-change[data-status='running'] {
+  border-color: var(--line-strong);
+}
+.run-summary {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.55;
+}
+.ba-table th[scope='row'] {
+  font-weight: 500;
+  color: var(--text-2);
+  text-align: left;
+}
+.ba-table td[data-changed='true'] {
+  color: var(--ok);
+  font-weight: 600;
+}
+.run-log summary {
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--accent-hi);
+}
+.run-log ol {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.run-log li time {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.run-log li[data-level='error'] span {
+  color: var(--danger);
+}
+.run-log li[data-level='warn'] span {
+  color: var(--warn);
+}
+.run-honesty {
+  max-width: 82ch;
+  font-size: 13.5px;
+}
+
+/* ───────── Overclock e undervolt (somente leitura) ───────── */
+.oc-section {
+  display: grid;
+  gap: 14px;
+}
+.oc-section[data-verdict='not-recommended'] {
+  border-color: rgba(245, 165, 36, 0.35);
+}
+.oc-section[data-verdict='possible'] {
+  border-left-color: var(--accent);
+}
+.oc-section > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.oc-section > header h2 {
+  font-size: 20px;
+}
+.oc-summary {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.6;
+  max-width: 86ch;
+}
+.oc-warnings {
+  padding: 12px 14px;
+  border: 1px solid rgba(245, 165, 36, 0.35);
+  border-radius: var(--r-m);
+  background: var(--warn-dim);
+}
+.oc-warnings h4 {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--warn);
+}

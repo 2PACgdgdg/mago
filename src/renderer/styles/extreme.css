@@ -1,0 +1,277 @@
+/* Modo Extremo (Etapa 5). A tela segue o tema do app; a ousadia fica num lugar só: o acento de PERIGO
+   (--danger) marca a zona irreversível. Fora daqui o app quase não usa esse tom. */
+
+.xtreme-danger {
+  border: 1px solid var(--danger);
+  border-radius: var(--r-m);
+  background: var(--danger-dim);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+.xtreme-danger h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  color: var(--danger);
+  letter-spacing: 0.01em;
+}
+.xtreme-danger ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+.xtreme-danger li {
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.xtreme-recipe {
+  display: grid;
+  gap: 14px;
+}
+.xtreme-recipe h2 {
+  font-size: 19px;
+}
+
+.xtreme-sub {
+  margin: 20px 0 8px;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.xtreme-what-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.xtreme-what-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+.xtreme-what-list li:last-child {
+  border-bottom: 0;
+}
+.xtreme-what-list li > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Portão: a frase digitada. */
+.xtreme-gate {
+  border-color: var(--line-strong);
+}
+.xtreme-field {
+  display: grid;
+  gap: 6px;
+  max-width: 420px;
+  margin: 12px 0;
+}
+.xtreme-field > span {
+  color: var(--text-3);
+  font-size: 0.85rem;
+}
+.xtreme-field input {
+  padding: 10px 12px;
+  background: var(--bg-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  color: var(--text);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+.xtreme-field input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.xtreme-gate-state {
+  margin: 0 0 12px;
+  color: var(--text-2);
+}
+.xtreme-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--text-2);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.xtreme-check input {
+  margin-top: 3px;
+}
+
+.xtreme-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Downloads. */
+.xtreme-downloads {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 4px;
+}
+.xtreme-dl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.xtreme-dl:last-child {
+  border-bottom: 0;
+}
+.xtreme-dl-name {
+  color: var(--text);
+}
+.xtreme-dl-meta {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Quatro chaves da Segurança do Windows. */
+.xtreme-toggles {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.xtreme-toggles li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-2);
+}
+.xtreme-toggles li[data-on='true'] {
+  border-color: var(--warn);
+}
+.xtreme-toggle-label {
+  color: var(--text);
+}
+.xtreme-toggle-help {
+  grid-column: 2;
+  font-size: 0.85rem;
+}
+
+/* Ajustes extras. */
+.xtreme-list {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.xtreme-item {
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: 14px 16px;
+  background: var(--bg-2);
+}
+.xtreme-item-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+.xtreme-item-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+.xtreme-item-does {
+  margin: 8px 0 4px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.xtreme-item-why {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.xtreme-item-detail {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.xtreme-item .btn {
+  margin-top: 10px;
+}
+
+.xtreme-note {
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+/* Opções do ReviOS: uma linha por opção, com o motivo (lido deste PC) logo abaixo. */
+.xtreme-opts {
+  list-style: none;
+  margin: 8px 0 16px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.xtreme-opt {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.xtreme-opt > label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+.xtreme-opt[data-locked='true'] > label {
+  cursor: default;
+}
+.xtreme-opt-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text);
+}
+.xtreme-opt[data-locked='true'] .xtreme-opt-title {
+  color: var(--text-2);
+}
+.xtreme-opt-why {
+  display: block;
+  margin: 4px 0 0 28px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Requisitos do AME (lidos deste PC). */
+.xtreme-reqs {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.xtreme-reqs li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .xtreme-row .btn {
+    width: 100%;
+  }
+}

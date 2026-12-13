@@ -1,0 +1,52 @@
+{
+  "errors": [],
+  "displayVersion": "25H2",
+  "build": "26200",
+  "ubr": 8457,
+  "installedUpdates": [
+    {
+      "hotfixId": "KB5092762",
+      "installedOn": "2026-06-06T03:00:00Z",
+      "description": "Security Update"
+    },
+    {
+      "hotfixId": "KB5089549",
+      "installedOn": "2026-06-06T03:00:00Z",
+      "description": "Security Update"
+    },
+    {
+      "hotfixId": "KB5078674",
+      "installedOn": "2026-06-06T03:00:00Z",
+      "description": "Update"
+    },
+    {
+      "hotfixId": "KB5066128",
+      "installedOn": "2026-03-06T03:00:00Z",
+      "description": "Update"
+    }
+  ],
+  "services": [
+    {
+      "name": "wuauserv",
+      "status": "Stopped",
+      "startType": "Manual"
+    },
+    {
+      "name": "UsoSvc",
+      "status": "Running",
+      "startType": "Automatic"
+    },
+    {
+      "name": "BITS",
+      "status": "Stopped",
+      "startType": "Manual"
+    }
+  ],
+  "policies": {
+    "excludeDrivers": 1,
+    "noAutoUpdate": null,
+    "auOptions": null,
+    "useWuServer": null,
+    "wsusConfigured": false
+  }
+}

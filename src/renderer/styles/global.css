@@ -1,0 +1,564 @@
+/* ───────── Tokens: a marca do Mago (traço branco sobre preto, e um único vermelho: o olho aceso) ───────── */
+:root {
+  color-scheme: dark;
+
+  /* superfícies, do mais fundo (menu) ao mais alto (unidades, hover): pretos neutros, como o fundo da marca */
+  --bg-0: #0a0a0a;
+  --bg-1: #050505;
+  --bg-2: #121212;
+  --bg-3: #1b1b1b;
+  --line: #222222;
+  --line-strong: #383838;
+
+  /* o branco é o do traço do mago; os cinzas mantêm ≥ 4,5:1 sobre --bg-0 */
+  --text: #f4f4f4;
+  --text-2: #a3a3a3;
+  --text-3: #7d7d7d;
+
+  /* brasa: o olho do mago. Raro de propósito: item ativo, ▶, seleção e o que está acontecendo agora. */
+  --accent: #ff2e2e;
+  --accent-hi: #ff6a63;
+  --accent-strong: #e01e1e;
+  --accent-dim: rgba(255, 46, 46, 0.13);
+  --accent-glow: rgba(255, 30, 30, 0.45);
+  --on-accent: #ffffff;
+
+  /* "o que executa": antes dourado, agora o branco do traço, com texto preto */
+  --gold: #f4f4f4;
+  --gold-hi: #ffffff;
+  --gold-dim: #8a8a8a;
+  --on-gold: #0a0a0a;
+
+  --ok: #4fd69a;
+  --warn: #f5a524;
+  --danger: #ff5a52;
+  --info: #a3a3a3;
+  --ok-dim: rgba(79, 214, 154, 0.12);
+  --warn-dim: rgba(245, 165, 36, 0.12);
+  --danger-dim: rgba(255, 90, 82, 0.12);
+  --info-dim: rgba(244, 244, 244, 0.06);
+
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 14px;
+
+  /* Uma família só, do Windows (o app não carrega fontes da internet): Segoe UI Variable, geométrica como a marca.
+     No Windows 10, sem a versão "Variable", cai na Segoe UI. O nome "MAGO" é desenhado em vetor (brand-mark.ts). */
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-text: var(--font);
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-sub: var(--font-display);
+  --font-hero: var(--font-display);
+  --font-num: 'Segoe UI Variable Display', 'Bahnschrift', 'Segoe UI', sans-serif;
+  --mono: 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow: none;
+}
+
+/* ───────── Base ───────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+#root {
+  position: relative;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 1.58;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+h3,
+h4 {
+  font-family: var(--font-sub);
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+/* Link no meio do texto: branco com sublinhado discreto, que acende no vermelho do olho ao passar o mouse. */
+.page :is(p, li, dd, td) a:not(.btn) {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.15s;
+}
+.page :is(p, li, dd, td) a:not(.btn):hover {
+  text-decoration-color: var(--accent);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  font-family: var(--font);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Sem o atraso do toque duplo e sem o clarão azul do toque. */
+a,
+button,
+summary,
+label,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Quem navega pelo teclado pula o menu e vai direto ao conteúdo (um botão, porque um link "#id" quebraria a rota, que também usa o "#"). */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: 8px;
+  z-index: 30;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: var(--gold);
+  color: var(--on-gold);
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  transform: translateY(-160%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+::selection {
+  background: var(--accent-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Barras de rolagem no tom do app (a padrão do Chromium é clara e chama atenção). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ───────── Botões ───────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--r-m);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 14.5px;
+  letter-spacing: 0;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s var(--ease-out);
+}
+.btn:hover {
+  text-decoration: none;
+}
+/* Retorno do clique: o botão cede um pouco (só com movimento permitido). */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-lg {
+  height: 48px;
+  padding: 0 26px;
+  font-size: 16px;
+}
+.btn-sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/* O botão principal da tela é branco, o branco do traço do mago: "isto faz acontecer". */
+.btn-primary {
+  background: var(--gold);
+  color: var(--on-gold);
+  border-color: var(--gold);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--gold-hi);
+  border-color: var(--gold-hi);
+}
+.btn-secondary {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--text-3);
+  background: var(--bg-2);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-3);
+  color: var(--text);
+}
+.btn-danger {
+  background: transparent;
+  border-color: rgba(255, 90, 82, 0.5);
+  color: var(--danger);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-dim);
+}
+.btn-block {
+  width: 100%;
+}
+
+/* ───────── Formulários ───────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field + .field {
+  margin-top: 16px;
+}
+.field label {
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.field .hint {
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  background: var(--bg-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input::placeholder {
+  color: var(--text-3);
+}
+.input:hover {
+  border-color: var(--text-3);
+}
+.input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.field-error {
+  font-size: 12.5px;
+  color: var(--danger);
+}
+.input-wrap {
+  position: relative;
+}
+.input-wrap .input {
+  padding-right: 72px;
+}
+.input-wrap .reveal {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-3);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.input-wrap .reveal:hover {
+  color: var(--text);
+  background: var(--bg-3);
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.check input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.strength {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  align-items: center;
+}
+.strength i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+.strength[data-level='1'] i:nth-child(-n + 1) {
+  background: var(--danger);
+}
+.strength[data-level='2'] i:nth-child(-n + 2) {
+  background: var(--warn);
+}
+.strength[data-level='3'] i:nth-child(-n + 3) {
+  background: var(--ok);
+}
+.strength span {
+  font-size: 12px;
+  color: var(--text-3);
+  min-width: 90px;
+  text-align: right;
+}
+
+/* ───────── Alertas, etiquetas, cartões ───────── */
+/* Aviso de verdade (atenção, erro, sucesso) é uma faixa colorida; a explicação comum ("info") é só uma nota com um filete, para não virar uma caixa em cada página. */
+.alert {
+  padding: 12px 14px;
+  border-radius: var(--r-m);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  font-size: 15px;
+  display: flex;
+  gap: 10px;
+}
+.alert-danger {
+  background: var(--danger-dim);
+  border-color: rgba(255, 90, 82, 0.4);
+  color: #ffd2cf;
+}
+.alert-warn {
+  background: var(--warn-dim);
+  border-color: rgba(245, 165, 36, 0.4);
+  color: #ffe2b0;
+}
+/* Nota comum: só texto, sem caixa; um ponto discreto marca o início. */
+.alert-info {
+  position: relative;
+  padding: 0 0 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--text-2);
+}
+.alert-info::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.alert-ok {
+  background: var(--ok-dim);
+  border-color: rgba(79, 214, 154, 0.4);
+  color: #c6f3df;
+}
+
+/* Etiqueta: um retângulo de cantos curtos (a cápsula fica só para o selo ▶). */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--r-s);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  border: 0;
+  color: var(--text-2);
+  background: var(--bg-3);
+  white-space: nowrap;
+}
+.pill::before {
+  content: '';
+  display: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pill-ok {
+  color: var(--ok);
+  background: var(--ok-dim);
+}
+.pill-warn {
+  color: var(--warn);
+  background: var(--warn-dim);
+}
+/* O ponto só aparece quando a etiqueta diz um estado (ok, atenção, destaque). */
+.pill-ok::before,
+.pill-warn::before,
+.pill-accent::before {
+  display: inline-block;
+}
+.pill-muted {
+  color: var(--text-3);
+}
+.pill-accent {
+  color: var(--accent-hi);
+  background: var(--accent-dim);
+}
+/* Números: algarismos da mesma largura, para colunas e contagens não "dançarem". */
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Seção: sem caixa, só um filete no topo. A caixa fica para o que é uma unidade que se abre, se aprova ou se executa (lista abaixo). */
+.card {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 24px 0 0;
+}
+.rec.card,
+.exec-item.card,
+.run-change.card,
+.tut-card,
+.tut-variant,
+.care-item,
+.monitor-card,
+.upd-card,
+.noscan,
+.danger-zone,
+.net-consent,
+.game-compat-mini,
+.oc-section.card,
+.work-guarantees {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  padding: 22px;
+}
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+.card p {
+  color: var(--text-2);
+}
+
+.mono {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--text-3);
+}
+
+/* Grades de uma coluna só: a coluna implícita é "auto", e um trecho sem quebra (script, caminho, comando) a alargaria
+   além da tela e a página ganharia rolagem horizontal. Com minmax(0, 1fr) a coluna cabe no espaço e o trecho rola dentro do cartão. */
+.page,
+.monitor-page,
+.patch-page,
+.exec-item,
+.exec-options,
+.run-head,
+.run-change,
+.oc-section,
+.rec-body,
+.stack,
+.facts,
+.rec-seven,
+.form-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+.card {
+  min-width: 0;
+}

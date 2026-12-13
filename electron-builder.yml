@@ -1,0 +1,63 @@
+# Empacotamento do Mago (electron-builder). `npm run dist` gera o instalador em release/.
+# Decisões (explicadas em docs/instalacao.md e docs/arquitetura.md):
+#  - SEM certificado de assinatura: o instalador e o .exe não são assinados, então o SmartScreen avisa na primeira execução.
+#  - SEM atualização automática (publish: null): atualizar é instalar a versão nova por cima; os dados ficam em %APPDATA%\Mago.
+#  - O app nunca pede administrador ao abrir (asInvoker); o UAC é pedido por etapa, só nas alterações que o exigem.
+appId: com.mago.app # igual a BRAND.appUserModelId (src/shared/brand.ts), para o Windows agrupar a janela e o atalho
+productName: Mago
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - package.json
+  - '!**/*.map'
+  # tudo (React, zod...) já está dentro de dist/ pelo esbuild e pelo Vite: node_modules não vai no pacote
+  - '!node_modules'
+# Os scripts PowerShell ficam FORA do asar: o PowerShell precisa lê-los do disco, e o app confere o SHA-256 de cada um.
+extraResources:
+  - from: resources/scripts
+    to: scripts
+    filter:
+      - '*.ps1'
+  # A arte do papel de parede do Mago (aplicada no fim da otimização; o app copia para a pasta de dados antes de usar).
+  - from: resources/brand
+    to: brand
+    filter:
+      - 'mago-wallpaper.jpg'
+asar: true
+compression: normal
+npmRebuild: false # não há módulos nativos (SQLite é o node:sqlite embutido no Electron)
+electronLanguages:
+  - pt-BR
+  - en-US
+publish: null
+win:
+  target:
+    - target: nsis
+      arch: x64
+  icon: build/icon.ico
+  requestedExecutionLevel: asInvoker
+  signExecutable: false # sem certificado; a edição de ícone e metadados do .exe continua ligada
+nsis:
+  oneClick: false
+  perMachine: false # o assistente deixa escolher entre "só para mim" (não pede administrador) e "todos os usuários"
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Mago
+  runAfterFinish: true
+  language: '1046' # português (Brasil)
+  artifactName: Mago-Setup-${version}.exe
+  # build/installer.nsh (incluido sozinho) apaga %LOCALAPPDATA%\mago-updater: o instalador padrao deixa ali uma copia de 98 MB de si
+  # mesmo para um atualizador que o Mago nao tem, e o desinstalador padrao nao a remove (achado no teste real de 2026-10-12).
+# Endurece o Electron empacotado: o app não usa nada disto e deixá-lo ligado só aumenta a superfície de ataque.
+electronFuses:
+  runAsNode: false # ELECTRON_RUN_AS_NODE: transformaria o Mago.exe num Node qualquer
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true # recusa um app.asar adulterado
+  # grantFileProtocolExtraPrivileges continua LIGADO (padrão) de propósito: a interface é carregada por file:// e o script do
+  # Vite é um módulo; com o fusível desligado a janela abre em branco (comprovado em teste). Desligá-lo exige servir a
+  # interface por um protocolo próprio (protocol.handle), uma mudança de arquitetura registrada em docs/arquitetura.md.

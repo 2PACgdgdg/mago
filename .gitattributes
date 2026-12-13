@@ -1,0 +1,7 @@
+# Todos os arquivos de texto usam LF (o hash dos scripts PowerShell depende dos bytes exatos).
+* text=auto eol=lf
+*.ps1 text eol=lf
+*.png binary
+*.ico binary
+# saídas reais do winget (com CRLF, como o console do Windows escreve): os testes leem os bytes como vieram
+tests/fixtures/updates/*.txt -text

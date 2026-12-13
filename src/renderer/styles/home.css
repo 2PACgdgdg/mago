@@ -1,0 +1,268 @@
+/* ───────── Home ─────────
+   Uma página de uma coluna que lê de cima para baixo: quem você é para o Mago (o seu PC), o que fazer agora, o que mais existe.
+   Sem cartões: filetes finos separam as partes, e o único objeto de cor é o selo ▶. */
+.home-page {
+  gap: 48px;
+}
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.home-hero-copy {
+  min-width: 0;
+}
+.home-hero h1 {
+  margin: 0;
+  font-family: var(--font-hero);
+  font-size: clamp(40px, 4.8vw, 58px);
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+.home-lead {
+  margin: 16px 0 0;
+  max-width: 44ch;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.home-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 28px;
+}
+.home-scanning {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.home-autolist {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  max-width: 520px;
+  border-top: 1px solid var(--line);
+}
+.home-autolist li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+.home-autolist li span {
+  overflow-wrap: anywhere;
+}
+.home-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin: 28px 0 0;
+  padding: 0;
+  font-family: var(--font);
+  font-size: 14.5px;
+}
+.home-chips li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.home-chips li:last-child {
+  flex-basis: 100%;
+}
+.home-chips li span {
+  color: var(--text-3);
+}
+
+/* O PC, em duas colunas de tipografia: o rótulo pequeno em cima e o nome do componente em Bahnschrift, como numa ficha técnica. */
+.home-pc-wrap {
+  min-width: 0;
+  padding-left: clamp(20px, 3vw, 36px);
+  border-left: 1px solid var(--line);
+}
+.home-pc {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+.home-pc dt {
+  font-family: var(--font);
+  font-size: 13.5px;
+  color: var(--text-3);
+}
+.home-pc dd {
+  margin: 2px 0 0;
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.home-pc-more {
+  display: inline-block;
+  margin-top: 20px;
+  font-family: var(--font);
+  font-size: 14.5px;
+}
+
+.home-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.home-tile {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 6px;
+  min-width: 0;
+  padding: 22px 28px 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.home-tile:nth-child(even) {
+  padding-left: 28px;
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+.home-tile h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.home-tile p {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.home-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--text-3);
+}
+.home-icon {
+  width: 22px;
+  height: 22px;
+}
+.home-tile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.home-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  align-items: start;
+  border-top: 1px solid var(--line);
+}
+.home-last,
+.home-promise {
+  padding: 22px 28px 0 0;
+}
+.home-promise {
+  padding: 22px 0 0 28px;
+  border-left: 1px solid var(--line);
+}
+.home-last h3,
+.home-promise h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+.home-last p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.home-steps {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  counter-reset: step;
+}
+.home-steps li {
+  position: relative;
+  padding-left: 30px;
+  color: var(--text-2);
+}
+.home-steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font);
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+/* As funcionalidades: um índice em linhas (nome, o que faz, atalho), em vez de doze cartões iguais. */
+.home-features {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.home-feature {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.9fr) minmax(0, 2fr) 190px;
+  align-items: baseline;
+  gap: 6px 28px;
+  min-width: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.home-feature h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.home-feature p {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.home-feature .btn {
+  justify-self: end;
+}
+
+@media (max-width: 900px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-pc-wrap {
+    padding-left: 0;
+    padding-top: 24px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .home-tiles,
+  .home-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-tile,
+  .home-tile:nth-child(even) {
+    padding-left: 0;
+    padding-right: 0;
+    border-left: 0;
+  }
+  .home-promise {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    margin-top: 22px;
+  }
+  .home-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-feature .btn {
+    justify-self: start;
+  }
+}

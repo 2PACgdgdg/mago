@@ -1,0 +1,170 @@
+/* ───────── Patch notes e consulta à internet (Fase 9) ───────── */
+.patch-page {
+  display: grid;
+  gap: 18px;
+}
+
+.net-consent header,
+.patch-section header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.net-consent h3,
+.patch-section h3 {
+  margin: 0;
+}
+.net-consent h4 {
+  margin: 16px 0 6px;
+  font-size: 14.5px;
+  color: var(--text-3);
+}
+.net-consent[data-enabled='true'] {
+  border-color: rgba(201, 184, 255, 0.45);
+}
+.net-allowed,
+.net-facts {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.net-allowed li,
+.net-facts li {
+  margin-bottom: 8px;
+}
+.net-allowed li {
+  display: grid;
+  gap: 2px;
+}
+.net-allowed code,
+.net-log code {
+  font-size: 12.5px;
+  color: var(--accent-hi);
+  word-break: break-all;
+}
+.net-actions {
+  margin-top: 14px;
+}
+.net-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-hi);
+}
+
+.net-log ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.net-log li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-1);
+  font-size: 13px;
+  color: var(--text-2);
+}
+.net-log li[data-outcome='error'],
+.net-log li[data-outcome='blocked'] {
+  border-color: rgba(245, 165, 36, 0.4);
+}
+
+.patch-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+.patch-game {
+  padding: 10px 12px 10px 42px;
+}
+.patch-game input {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.patch-game .game-choice-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.patch-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.patch-note {
+  margin: 10px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.patch-entries {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.patch-entry {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+}
+.patch-entry header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.patch-entry h4 {
+  margin: 0;
+  font-size: 15px;
+}
+.patch-entry time {
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.patch-lines {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.patch-lines li {
+  margin-bottom: 3px;
+}
+/* itens de lista das notas: o marcador vem do estilo, não do texto */
+.patch-lines li.patch-bullet {
+  padding-left: 16px;
+  position: relative;
+}
+.patch-lines li.patch-bullet::before {
+  content: '•';
+  position: absolute;
+  left: 3px;
+  color: var(--accent-hi);
+}
+.patch-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.patch-tools {
+  display: grid;
+  gap: 10px;
+}
+.patch-tools summary {
+  cursor: pointer;
+  font-weight: 600;
+}

@@ -1,0 +1,62 @@
+{
+  "topic_list": {
+    "topics": [
+      {
+        "id": 89,
+        "title": "FiveM Release topic",
+        "fancy_title": "FiveM Release topic",
+        "slug": "fivem-release-topic",
+        "created_at": "2016-06-29T19:24:00.000Z",
+        "last_posted_at": "2016-06-29T19:24:00.000Z",
+        "pinned": true,
+        "visible": true,
+        "category_id": 18,
+        "excerpt": "You can download FiveM from our home page."
+      },
+      {
+        "id": 5396677,
+        "title": "Game Clients Release Notes - Winter '25/26",
+        "fancy_title": "Game Clients Release Notes - Winter &lsquo;25/26",
+        "slug": "game-clients-release-notes-winter-25-26",
+        "created_at": "2026-04-10T18:34:12.579Z",
+        "last_posted_at": "2026-04-12T21:55:50.599Z",
+        "pinned": false,
+        "visible": true,
+        "category_id": 18
+      },
+      {
+        "id": 5367842,
+        "title": "Game Clients Release Notes – Fall 2025",
+        "fancy_title": "Game Clients Release Notes – Fall 2025",
+        "slug": "game-clients-release-notes-fall-2025",
+        "created_at": "2025-11-25T15:50:23.821Z",
+        "last_posted_at": "2025-12-01T10:03:44.174Z",
+        "pinned": false,
+        "visible": true,
+        "category_id": 18
+      },
+      {
+        "id": 5349310,
+        "title": "Game Clients Release Notes – June and July 2025",
+        "fancy_title": "Game Clients Release Notes – June and July 2025",
+        "slug": "game-clients-release-notes-june-and-july-2025",
+        "created_at": "2025-08-29T12:47:09.661Z",
+        "last_posted_at": "2025-09-03T04:03:35.548Z",
+        "pinned": false,
+        "visible": true,
+        "category_id": 18
+      },
+      {
+        "id": 5333538,
+        "title": "Game Clients Release Notes - May 2025",
+        "fancy_title": "Game Clients Release Notes - May 2025",
+        "slug": "game-clients-release-notes-may-2025",
+        "created_at": "2025-06-16T15:25:47.386Z",
+        "last_posted_at": "2025-06-19T16:07:28.551Z",
+        "pinned": false,
+        "visible": true,
+        "category_id": 18
+      }
+    ]
+  }
+}

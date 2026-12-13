@@ -1,0 +1,476 @@
+/* Apresentação: sem filetes e sem caixas com contorno. As seções se separam por degraus de tom (fundo, poço, bancada) e por espaço. */
+.landing {
+  font-size: 17px;
+  min-height: 100%;
+  overflow-y: auto;
+  height: 100%;
+  background: transparent;
+  scroll-behavior: smooth;
+}
+.l-wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.landing main:focus {
+  outline: none;
+}
+
+/* ───────── Navegação ───────── */
+.l-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-1);
+}
+.l-nav-inner {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.l-links {
+  display: flex;
+  gap: 4px;
+}
+.l-links button {
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.15s, color 0.15s;
+}
+.l-links button:hover {
+  color: var(--text);
+  background: var(--bg-3);
+}
+.l-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ───────── Hero: a frase grande em duas linhas, e embaixo o texto e o selo ───────── */
+.l-hero {
+  padding: 84px 0 96px;
+}
+.l-hero h1 {
+  max-width: 20em;
+  font-family: var(--font-hero);
+  font-size: clamp(38px, 5.2vw, 68px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.l-hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 64px;
+  align-items: start;
+  margin-top: 52px;
+}
+.l-lead {
+  max-width: 54ch;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.l-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.l-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+  font-family: var(--font);
+  font-size: 15px;
+}
+
+/* O selo: uma superfície só, sem contorno. O mesmo selo que o app põe em cada dado. */
+.l-seal {
+  padding: 28px 30px 30px;
+  border-radius: var(--r-l);
+  background: var(--bg-2);
+}
+.l-seal h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+.l-seal-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.l-seal-rows li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.l-seal-rows .pill {
+  justify-self: start;
+}
+.l-seal-rows p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.l-seal-foot {
+  margin-top: 26px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* ───────── Seções ───────── */
+.l-section {
+  padding: 120px 0;
+  scroll-margin-top: 62px;
+}
+.l-alt {
+  background: var(--bg-1);
+}
+.l-section h2 {
+  max-width: 22ch;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.12;
+  margin-bottom: 18px;
+}
+.l-sub {
+  max-width: 68ch;
+  color: var(--text-2);
+  margin-bottom: 40px;
+}
+.l-h3 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+.l-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 72px;
+}
+
+/* O que o app promete: quatro frases, em tamanho de leitura. */
+.l-claims {
+  list-style: none;
+  margin: 44px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 64px;
+}
+.l-claims li {
+  font-family: var(--font-sub);
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+/* Como funciona: quatro verbos lado a lado; a ordem é a da leitura. */
+.l-steps {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+}
+.l-steps h3 {
+  font-family: var(--font-hero);
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.l-steps p {
+  color: var(--text-2);
+  font-size: 16px;
+}
+
+/* Diferenciais: o título à esquerda e a explicação à direita, uma linha por diferencial. */
+.l-rows {
+  display: grid;
+  gap: 52px;
+  margin-top: 48px;
+}
+.l-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: baseline;
+}
+.l-row h3 {
+  font-size: clamp(22px, 2.3vw, 28px);
+  line-height: 1.2;
+}
+.l-row p {
+  max-width: 60ch;
+  font-size: 17px;
+  color: var(--text-2);
+}
+
+/* Níveis: quanto mais fundo o nível, mais alto o tom da superfície. */
+.l-levels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.l-level {
+  padding: 32px 30px 36px;
+  border-radius: var(--r-l);
+  background: var(--bg-2);
+}
+.l-level[data-depth='2'] {
+  background: var(--bg-3);
+}
+.l-level[data-depth='3'] {
+  background: #222222;
+}
+.l-level h3 {
+  font-family: var(--font-hero);
+  font-size: 30px;
+}
+.l-level-tag {
+  margin: 4px 0 22px;
+  color: var(--text-2);
+  font-family: var(--font);
+  font-size: 15px;
+}
+.l-level ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.l-data,
+.l-limits,
+.l-status {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+/* O que o app guarda: uma lista longa, então corre em duas colunas de largura total. */
+.l-stored {
+  margin-top: 96px;
+}
+.l-data {
+  display: block;
+  columns: 2;
+  column-gap: 72px;
+}
+.l-data li {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 24px;
+  break-inside: avoid;
+}
+.l-data span {
+  font-size: 15px;
+  color: var(--text-2);
+}
+.l-limits {
+  gap: 22px;
+}
+.l-limits li {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.reviews-empty {
+  max-width: 64ch;
+  font-size: 17px;
+  color: var(--text-2);
+}
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.reviews figure {
+  margin: 0;
+}
+.reviews blockquote {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+.reviews figcaption {
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+/* O que o app faz hoje: nome, explicação e (se ainda não funciona) a fase. */
+.l-status {
+  gap: 28px;
+}
+.l-status li {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto;
+  gap: 8px 40px;
+  align-items: baseline;
+}
+.l-status strong {
+  font-family: var(--font-sub);
+  font-size: 18px;
+}
+.l-status span:not(.pill) {
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+/* Fecho: a chamada em um campo mais claro e o nome do app de volta, grande. */
+.l-final {
+  padding: 120px 0;
+  background: var(--bg-3);
+}
+.l-final h2 {
+  max-width: 18ch;
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.08;
+}
+.l-final p {
+  margin: 18px 0 34px;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.l-footer {
+  padding: 40px 0 0;
+  background: var(--bg-1);
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.l-footer p {
+  max-width: 78ch;
+}
+.l-footer-name {
+  margin-top: 28px;
+  font-family: var(--font-hero);
+  font-weight: 700;
+  font-size: min(37vw, 480px);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: var(--bg-3);
+  user-select: none;
+  white-space: nowrap;
+  transform: translateY(8%);
+}
+
+/* ───────── Entrada: o título, o texto e o selo sobem em sequência; o resto sobe ao entrar na tela. ───────── */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes l-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  .l-hero h1,
+  .l-hero-copy,
+  .l-seal {
+    animation: l-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .l-hero-copy {
+    animation-delay: 0.09s;
+  }
+  .l-seal {
+    animation-delay: 0.18s;
+  }
+  /* Só onde o navegador sabe ligar a animação à rolagem; sem isso, tudo já está visível. */
+  @supports (animation-timeline: view()) {
+    .l-section h2,
+    .l-sub,
+    .l-claims li,
+    .l-steps li,
+    .l-row,
+    .l-level,
+    .l-data,
+    .l-limits,
+    .l-status li,
+    .l-final h2,
+    .l-final p,
+    .l-final .btn {
+      animation: l-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+  .l-nav .btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+}
+
+@media (max-width: 960px) {
+  .l-hero-body,
+  .l-two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .l-links {
+    display: none;
+  }
+  .l-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .l-levels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .l-section,
+  .l-final {
+    padding: 88px 0;
+  }
+}
+@media (max-width: 760px) {
+  .l-claims,
+  .l-row,
+  .l-status li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .l-data {
+    columns: 1;
+  }
+  .l-row {
+    gap: 10px;
+  }
+  .l-claims {
+    gap: 24px;
+  }
+}
+@media (max-width: 640px) {
+  .l-wrap {
+    padding: 0 18px;
+  }
+  .l-hero {
+    padding: 56px 0 64px;
+  }
+  .l-steps,
+  .reviews {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .l-seal-rows li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}

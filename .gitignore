@@ -1,0 +1,18 @@
+node_modules/
+dist/
+release/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.vite/
+.DS_Store
+Thumbs.db
+e2e-output/
+
+# acesso de administrador definido pelo dono (só hashes, mas fica fora do git)
+admin-credential.local.json
+
+# configuração local de ferramentas de desenvolvimento
+.claude/

@@ -1,0 +1,60 @@
+{
+  "appnews": {
+    "appid": 1808500,
+    "newsitems": [
+      {
+        "gid": "1846018067932855",
+        "title": "Hotfix 2.0.2",
+        "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067932855",
+        "is_external_url": true,
+        "author": "Embark | Raz",
+        "contents": "[p]Raiders![/p][p]We are now deploying a hotfix to address a few issues that popped up after yesterday's update. Please restart your game to download!\n\n- Fixed an issue where weapon meshes became partially invisible when equipped with weapon attachments. \n- Fixed an issue where weapon models were not showing in the inventory.\n- Fixed several instances causing server crashes.\n- Fixed an issue that could cause players to fall through a grate on Pendola Pass and get stuck.\n- Fixed an error that could appear when purchasing DLC bundles. \n\nWe are aware for the Reward Pass not progressing for some players and we are working on a solution.  Thank you for sending all your reports, we have more fixes in the works!   \n\nSee you Topside, \n//Ossen[/p]",
+        "feedlabel": "Community Announcements",
+        "date": 1791541976,
+        "feedname": "steam_community_announcements",
+        "feed_type": 1,
+        "appid": 1808500,
+        "tags": [
+          "patchnotes",
+          "mod_reviewed",
+          "ModAct_1434411615_1791544567_0",
+          "mod_require_rereview"
+        ]
+      },
+      {
+        "gid": "1846018067928877",
+        "title": "FROZEN TRAIL - 2.0 Update",
+        "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067928877",
+        "is_external_url": true,
+        "author": "embark_ossen",
+        "contents": "[p]Raiders![/p][p]The cold has arrived, and it's brought a lot with it. Frozen Trail is our biggest update since launch, packed with new features, fresh challenges, and a long list of fixes and improvements.[/p][p]We've been working on this one for a while, and we couldn't be more excited to finally put it in your hands. Whether you're here for the new content or just want to know what we've fixed, there's something for everyone. Grab something warm, settle in, and read on for the full breakdown.[/p][p]Thank you for playing, for reporting bugs, and for sticking with us.\n[/p][h2]Highlights[/h2][list][*][p]New Map - Pendola Pass[/p][/*][*][p]New Map Conditions - Frigate & Redirection[/p][/*][*][p]New Enemies - Bully, Skulker, Hydra[/p][/*][*][p]New Weapons - Bantam & Stiletto [/p][/*][*][p]Amplified Weapons[/p][/*][*][p]Revamped Skill Tree[/p][/*][*][p]New Items - Grappling Hook, Basic & Advanced Cameras, Tether Launcher, Yank Grenade, Mountaineer’s Detector, Banjo & Harmonica[/p][/*][*][p]The Outpost, including a new Research Bench[/p][/*][*][p]Lootable “Design” items that unlock craf",
+        "feedlabel": "Community Announcements",
+        "date": 1791450159,
+        "feedname": "steam_community_announcements",
+        "feed_type": 1,
+        "appid": 1808500,
+        "tags": [
+          "mod_reviewed",
+          "ModAct_1294976491_1791451880_0",
+          "ModAct_773020726_1791456143_4",
+          "ModAct_1866137740_1791462717_4",
+          "mod_require_rereview"
+        ]
+      },
+      {
+        "gid": "1846018067928872",
+        "title": "Frozen Trail",
+        "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067928872",
+        "is_external_url": true,
+        "author": "sean.gibbons",
+        "contents": "[previewyoutube=\"KjiJDylLdZA;full\"][/previewyoutube][p]An unprecedented disruption has drawn dangers to the Rust Belt unlike anything we’ve seen before. Raiders forge a way to the icy region of Pendola Pass in a last-ditch attempt to get the Rust Belt out of ARC’s line of fire.[/p][p][/p][h2]New Map: Pendola Pass[/h2][p]Celeste and Shani have triangulated the source of the strange signal that’s been ringing across Toledo. All signs point toward an old Italian village and Exodus transport hub called Pendola Pass. Icy mountain air preserves Pendola Pass in its eerie grasp. [/p][p]Pendola Pass is our most complex map to date, with a strong focus on vertical terrain and dynamic encounters such as the new Flash Freeze weather condition. Points of interest include a supermarket, town square, observatory, and buried train depot. The map is designed to be a mix of challenging open spaces and densely structured buildings with multiple points of entry.[/p][p]Above all else lies the reason Raiders have been called to Pendola Pass - an ARC Emperor has fallen. Rare technology lies within for bold",
+        "feedlabel": "Community Announcements",
+        "date": 1791450058,
+        "feedname": "steam_community_announcements",
+        "feed_type": 1,
+        "appid": 1808500
+      }
+    ],
+    "count": 3
+  }
+}

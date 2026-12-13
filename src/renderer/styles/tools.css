@@ -1,0 +1,327 @@
+/* ───────── Ferramentas: Modo Jogo, Limpeza, Ajustes de vídeo, Instalação limpa ─────────
+   Linhas em vez de cartões; a caixa fica para o que é uma unidade que se escolhe. Números com algarismos da mesma largura. */
+
+.tool-hero {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding: 8px 0 4px;
+}
+.tool-lede {
+  color: var(--text-2);
+  max-width: 60ch;
+}
+
+.tool-summary {
+  display: grid;
+  gap: 6px;
+}
+.tool-big {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.tool-big strong {
+  font-weight: 600;
+}
+.tool-freed {
+  font-size: 1.25em;
+  font-weight: 600;
+}
+
+.tool-group {
+  display: grid;
+  gap: 10px;
+}
+.tool-group-head {
+  display: grid;
+  gap: 2px;
+}
+.tool-group-head h2 {
+  font-size: 17px;
+}
+.tool-group-head p {
+  font-size: 14px;
+}
+
+.tool-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.tool-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  min-height: 48px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+}
+/* Listas longas (os programas instalados passam de 100): o navegador só desenha as linhas que estão na tela. */
+.tool-rows-long > .tool-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 58px;
+}
+.tool-row-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 240px;
+  min-width: 0;
+  cursor: pointer;
+}
+.tool-row-main input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--accent);
+}
+.tool-row-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+.tool-row-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+.tool-row-meta {
+  font-size: 13.5px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.tool-row-note {
+  flex-basis: 100%;
+  font-size: 13.5px;
+}
+.tool-row-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.tool-confirm {
+  display: grid;
+  gap: 14px;
+}
+.tool-result {
+  display: grid;
+  gap: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.tool-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.tool-search {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+/* ───────── Abas segmentadas (o realce desliza: Motion layoutId) ───────── */
+.seg {
+  display: inline-flex;
+  justify-self: start;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+  max-width: 100%;
+  overflow-x: auto;
+}
+.seg-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: calc(var(--r-m) - 3px);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  isolation: isolate;
+  transition: color 0.15s;
+}
+.seg-tab:hover {
+  color: var(--text);
+}
+.seg-tab.active {
+  color: var(--text);
+}
+.seg-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--bg-3);
+}
+.seg-count {
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+/* ───────── Passos numerados (Instalação limpa: é uma sequência de verdade) ───────── */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  display: grid;
+  gap: 0;
+}
+.step {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.step::before {
+  content: counter(step);
+  grid-row: span 3;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.step[data-done='true']::before {
+  content: '✓';
+  border-color: rgba(79, 214, 154, 0.5);
+  color: var(--ok);
+}
+.step h2 {
+  font-size: 18px;
+  line-height: 30px;
+}
+.step-body {
+  display: grid;
+  gap: 12px;
+  color: var(--text-2);
+}
+.step-body ol,
+.step-body ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.step-body kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--r-s);
+  font-family: var(--font-num);
+  font-size: 13px;
+  color: var(--text);
+  text-align: center;
+}
+
+/* Ficha "seu PC" (Instalação limpa e Ajustes de vídeo): pares rótulo/valor em grade. */
+.pc-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px 24px;
+  margin: 0;
+}
+.pc-facts div {
+  display: grid;
+  gap: 2px;
+}
+.pc-facts dt {
+  font-size: 13px;
+  color: var(--text-3);
+}
+.pc-facts dd {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-3);
+  overflow: hidden;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  background: var(--text);
+  transform-origin: left center;
+}
+
+@media (max-width: 700px) {
+  .tool-row-actions {
+    margin-left: 0;
+  }
+}
+
+/* Instalação limpa: a recomendação de Windows e os dois arquivos (Rufus e ISO). */
+.ci-advice-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+.ci-reasons {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.ci-files {
+  display: grid;
+  gap: 10px;
+}
+.ci-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.ci-detail-warn {
+  color: var(--warn);
+}
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  cursor: pointer;
+}
+.link-btn:hover {
+  color: var(--accent-hi);
+}

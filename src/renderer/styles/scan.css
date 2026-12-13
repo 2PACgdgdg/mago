@@ -1,0 +1,353 @@
+/* ───────── Dados com selo de confiança ───────── */
+.facts {
+  margin: 14px 0 0;
+  display: grid;
+}
+.fact {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) 1fr;
+  gap: 4px 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.fact:first-child {
+  border-top: 0;
+}
+.fact dt {
+  color: var(--text-3);
+  font-size: 13.5px;
+  padding-top: 2px;
+}
+.fact dd {
+  margin: 0;
+  min-width: 0;
+}
+.fact-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.fact-value {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.fact-value.is-empty {
+  color: var(--text-3);
+}
+.fact-note,
+.fact-source {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-3);
+  max-width: 78ch;
+}
+.fact-source {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.fact[data-confidence='estimated'] .fact-note {
+  color: var(--warn);
+}
+
+.legend {
+  display: grid;
+  gap: 12px;
+}
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+.toggle {
+  width: fit-content;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  color: var(--text-2);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.chip:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.stack {
+  display: grid;
+  gap: 20px;
+}
+
+/* ───────── Barra de completude ───────── */
+.cbar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-3);
+}
+.cbar i {
+  display: block;
+  height: 100%;
+}
+.cbar-v,
+.dot-v {
+  background: var(--ok);
+}
+.cbar-e,
+.dot-e {
+  background: var(--warn);
+}
+.cbar-u,
+.dot-u {
+  background: var(--text-3);
+}
+.cbar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 50%;
+}
+
+/* ───────── Andamento da análise ───────── */
+.pbar {
+  height: 8px;
+  margin: 14px 0 6px;
+  border-radius: 999px;
+  background: var(--bg-3);
+  overflow: hidden;
+}
+.pbar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.steps-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.steps-list li {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+}
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.steps-list li[data-state='running'] .step-dot {
+  background: var(--accent);
+  animation: pulse 1s ease-in-out infinite;
+}
+.steps-list li[data-state='done'] .step-dot {
+  background: var(--ok);
+}
+.steps-list li[data-state='failed'] .step-dot {
+  background: var(--danger);
+}
+.steps-list li[data-state='skipped'] .step-dot {
+  background: var(--text-3);
+}
+.step-state {
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ───────── Observações ───────── */
+.obs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.obs-list > li {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+}
+.obs-list > li[data-severity='attention'] {
+  border-left-color: var(--warn);
+}
+.obs-list > li[data-severity='info'] {
+  border-left-color: var(--line-strong);
+}
+.obs-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.obs-area {
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.obs-list p {
+  margin-top: 4px;
+  font-size: 13.5px;
+}
+.obs-evidence {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--text-3);
+  font-family: var(--mono);
+}
+
+/* ───────── Painel ───────── */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.stat header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.stat header h3 {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+.stat {
+  position: relative;
+  transition: border-color 0.15s;
+}
+.stat:hover {
+  border-top-color: var(--gold-dim);
+}
+.stat:has(.stat-link:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.stat-link {
+  font-size: 12.5px;
+  outline: none;
+}
+/* O cartão inteiro leva à página de detalhes (o link continua sendo "detalhes", para quem usa teclado ou leitor de tela). */
+.stat-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.stat-main {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.stat-sub {
+  margin-top: 3px;
+  font-size: 13.5px;
+  color: var(--text-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+.stat-gpu + .stat-gpu {
+  margin-top: 12px;
+}
+.noscan p {
+  max-width: 70ch;
+}
+
+/* ───────── Diversos ───────── */
+.sub {
+  font-size: 14px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+details summary {
+  cursor: pointer;
+  color: var(--accent-hi);
+  font-size: 14px;
+}
+.select {
+  width: auto;
+  min-width: 180px;
+}
+.table td.wrap {
+  overflow-wrap: anywhere;
+  max-width: 340px;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+@media (max-width: 1100px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .fact {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cartão discreto no fim do painel: dados da instalação, sem competir com o que importa. */
+.about {
+  padding: 18px 22px;
+  background: transparent;
+  box-shadow: none;
+}
+.about h3 {
+  margin-bottom: 0;
+  font-size: 15px;
+  color: var(--text-2);
+}

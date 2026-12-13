@@ -1,0 +1,258 @@
+/* ───────── Atualizações (Fase 10) ───────── */
+.updates-page {
+  display: grid;
+  gap: 18px;
+}
+.upd-card header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 10px;
+}
+.upd-card h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.upd-card h3 {
+  margin: 16px 0 6px;
+  font-size: 15px;
+}
+.upd-card h4 {
+  margin: 14px 0 6px;
+  font-size: 14.5px;
+  color: var(--text-3);
+}
+.upd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.upd-policies {
+  margin: 0;
+  padding-left: 18px;
+}
+.upd-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.upd-list li {
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-1);
+}
+.upd-notes {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+.upd-notes li + li {
+  margin-top: 6px;
+}
+.upd-gpu {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+}
+.upd-gpu + .upd-gpu {
+  margin-top: 10px;
+}
+.upd-gpu h3 {
+  margin-top: 0;
+}
+.upd-command {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.upd-command code {
+  font-size: 12.5px;
+  color: var(--accent-hi);
+  /* quebra nos espaços; só parte um identificador muito longo se ele não couber */
+  overflow-wrap: anywhere;
+}
+/* A célula "Atualizar" da tabela de programas: o ▶ da linha e, abaixo, o comando que a pessoa também pode copiar. */
+.upd-row-actions {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  min-width: 0;
+}
+.net-allowed strong {
+  color: var(--text);
+}
+
+/* ───────── Atualizar tudo (winget upgrade --all) ───────── */
+.upg {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.upg-run {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+}
+.upg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+.upg-head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.upg-activity {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.upg-list,
+.upg-confirm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.upg-confirm-list {
+  max-height: 240px;
+  overflow: auto;
+  padding-right: 4px;
+}
+.upg-confirm-list li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-1);
+  overflow-wrap: anywhere;
+}
+.upg-pkg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-2);
+}
+.upg-pkg-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.upg-pkg-main .muted {
+  font-size: 12.5px;
+}
+.upg-pkg-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+}
+.upg-log summary {
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+.upg-log pre,
+.upg-command {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-0);
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.upg-command {
+  margin: 4px 0 12px;
+  color: var(--accent-hi);
+  max-height: none;
+}
+.upg-command-label {
+  margin: 14px 0 0;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+.upg-accept {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin: 4px 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+  font-size: 13.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.upg-accept input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+.upg-warnings {
+  font-size: 13.5px;
+}
+.nav-busy {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: var(--r-s);
+  background: var(--accent-dim);
+  color: var(--accent-hi);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: nav-busy-pulse 1.8s ease-in-out infinite;
+}
+@keyframes nav-busy-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-busy {
+    animation: none;
+  }
+}
+.sidebar-alert {
+  margin: 0;
+  padding: 8px 14px 12px;
+  color: var(--warn);
+  font-size: 12.5px;
+  line-height: 1.4;
+}

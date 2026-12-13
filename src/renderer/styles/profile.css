@@ -1,0 +1,108 @@
+/* ───────── Perfil e nível (Fase 7) ───────── */
+
+.purposes-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+.purpose-choice {
+  padding-top: 16px;
+}
+.purpose-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 4px;
+  border-radius: var(--r-m);
+  background: var(--accent-dim);
+  border: 1px solid rgba(201, 184, 255, 0.35);
+  color: var(--accent-hi);
+}
+.purpose-choice[data-selected='true'] .purpose-icon {
+  color: var(--gold);
+  border-color: var(--line-strong);
+}
+
+.games-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.game-choice {
+  gap: 8px;
+}
+.game-choice-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.game-kind {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.game-focus {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* Emblema do jogo: cor própria do Mago, a partir de um matiz */
+.game-badge {
+  --hue: 260;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: hsl(var(--hue) 90% 92%);
+  background: hsl(var(--hue) 50% 21%);
+  border: 1px solid hsl(var(--hue) 70% 58% / 0.55);
+  font-family: var(--font-display);
+}
+
+.work-guarantees {
+  border-color: rgba(79, 214, 154, 0.35);
+}
+
+/* Compatibilidade com o jogo */
+.game-compat h3 {
+  margin-bottom: 6px;
+}
+.game-table th[scope='row'] {
+  white-space: nowrap;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text);
+}
+.game-table td {
+  vertical-align: top;
+  color: var(--text);
+}
+.game-table td:nth-child(2),
+.game-table td:nth-child(3) {
+  color: var(--text);
+}
+.game-src,
+.game-note {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+.game-note {
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+.game-compat-mini > details > summary {
+  cursor: pointer;
+  color: var(--accent-hi);
+  font-weight: 600;
+}
+.game-compat-mini .game-compat {
+  margin-top: 12px;
+}
+.rec-gamenote {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(201, 184, 255, 0.35);
+  border-radius: var(--r-m);
+  background: var(--accent-dim);
+  color: var(--text);
+  font-size: 14px;
+}

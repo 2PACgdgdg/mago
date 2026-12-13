@@ -1,0 +1,14 @@
+Name                                             Id                                      Version         Available
+----------------------------------------------------------------------------------------------------
+7-Zip 23.01 (x64)                                7zip.7zip                               23.01           26.04
+App Installer                                    Microsoft.AppInstaller                  1.29.379.0      1.29.380
+Git                                              Git.Git                                 2.55.0.2        2.55.0.5
+GitHub CLI                                       GitHub.cli                              2.96.0          2.102.0
+Microsoft .NET Runtime - 8.0.21 (x64)            Microsoft.DotNet.Runtime.8              8.0.21          8.0.31
+Microsoft Visual Studio Code (User)              Microsoft.VisualStudioCode              1.124.0         1.141.0
+Microsoft Windows Desktop Runtime - 8.0.19 (x64) Microsoft.DotNet.DesktopRuntime.8       8.0.19          8.0.31
+Python 3.14.5 (64-bit)                           Python.Python.3.14                      3.14.5          3.14.7
+Python Launcher                                  Python.Launcher                         < 3.14.7        3.14.7
+Terminal do Windows                              Microsoft.WindowsTerminal               1.24.11321.0    1.25.2733.0
+10 upgrades available.
+2 package(s) have version numbers that cannot be determined. Use --include-unknown to see all results.

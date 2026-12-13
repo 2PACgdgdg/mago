@@ -1,0 +1,187 @@
+/* ───────── Primeiro acesso: apresentação e escolha do jogo (Fase 11) ───────── */
+.onb {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+}
+.onb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+}
+.onb-stage {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) 1.15fr;
+  gap: clamp(28px, 6vw, 88px);
+  align-items: center;
+  padding: 8px 0 24px;
+}
+.onb[data-game='true'] .onb-stage {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.onb[data-game='true'] .onb-visual {
+  display: none;
+}
+
+/* Um ícone grande por etapa, num quadrado liso. */
+.onb-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.onb-ring {
+  display: none;
+}
+.onb-seal {
+  display: grid;
+  place-items: center;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  color: var(--gold);
+}
+.onb-icon {
+  width: 46%;
+  height: 46%;
+  stroke-width: 1.4;
+}
+
+.onb-content {
+  max-width: 62ch;
+  /* Troca de etapa: resposta ao clique da pessoa, curta e sem deslocar a leitura. */
+  animation: onb-in 0.26s ease-out;
+}
+.onb[data-game='true'] .onb-content {
+  max-width: none;
+}
+@keyframes onb-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+.onb-count {
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.onb h1 {
+  font-family: var(--font-hero);
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.1;
+  outline: none;
+}
+.onb-text {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.onb-points {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.onb-points li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--text-2);
+}
+.onb-points li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.onb-games {
+  margin-top: 18px;
+  max-height: 44vh;
+  overflow: auto;
+  padding: 2px 6px 6px 2px;
+}
+.onb-content .alert {
+  margin-top: 16px;
+}
+.onb-content > .muted {
+  margin-top: 14px;
+}
+
+.onb-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0 28px;
+  border-top: 1px solid var(--line);
+}
+.onb-dots {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.onb-dots li {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--line-strong);
+  transition: width 0.2s, background 0.2s;
+}
+.onb-dots li[data-state='done'] {
+  background: var(--text-3);
+}
+.onb-dots li[data-state='current'] {
+  width: 26px;
+  background: var(--gold);
+}
+.onb-actions {
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 860px) {
+  .onb-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .onb-visual {
+    max-width: 190px;
+  }
+  .onb-bottom {
+    flex-wrap: wrap;
+  }
+}
+
+/* "Manter-me conectado" no login */
+.remember-check {
+  margin-top: 16px;
+}
+.remember-check .hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.remember-check input:disabled + span {
+  opacity: 0.7;
+}

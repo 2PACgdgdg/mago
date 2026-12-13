@@ -1,0 +1,168 @@
+/* ───────── Tutoriais (Fase 5) ───────── */
+.tut-card {
+  display: grid;
+  gap: 10px;
+}
+.tut-card[data-relevant='true'] {
+  border-color: var(--line-strong);
+}
+.tut-card h3 {
+  font-size: 18px;
+  margin: 0;
+}
+.tut-card h3 a {
+  color: var(--text);
+}
+.tut-card h3 a:hover {
+  color: var(--accent-hi);
+  text-decoration: none;
+}
+.tut-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+}
+
+.tut-variant {
+  display: grid;
+  gap: 14px;
+}
+.tut-variant[data-primary='true'] {
+  border-color: var(--line-strong);
+}
+.tut-variant > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.tut-variant > header h2 {
+  font-size: 21px;
+}
+.tut-variant h3 {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  color: var(--text-3);
+}
+
+.tut-steps {
+  list-style: none;
+  counter-reset: tut;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.tut-steps > li {
+  counter-increment: tut;
+  position: relative;
+  padding-left: 42px;
+  display: grid;
+  gap: 6px;
+}
+.tut-steps > li::before {
+  content: counter(tut);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid rgba(201, 184, 255, 0.4);
+  color: var(--accent-hi);
+  font-weight: 700;
+  font-size: 13px;
+}
+.tut-steps p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.55;
+}
+.tut-ui-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tut-ui {
+  padding: 2px 9px;
+  border-radius: var(--r-s);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-1);
+  color: var(--gold-hi);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+.tut-source {
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.tut-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.tut-notes > li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+  font-size: 14px;
+  color: var(--text-2);
+}
+.tut-notes > li > span:last-child {
+  display: grid;
+  gap: 4px;
+}
+.tut-notes > li[data-kind='warning'] {
+  border-color: rgba(245, 165, 36, 0.35);
+  background: var(--warn-dim);
+}
+.tut-note-mark {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg-3);
+  color: var(--text-2);
+}
+.tut-notes > li[data-kind='warning'] .tut-note-mark {
+  background: var(--warn-dim);
+  color: var(--warn);
+}
+.tut-mago {
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--accent-hi);
+}
+.tut-more > summary {
+  cursor: pointer;
+  padding: 10px 0;
+  color: var(--accent-hi);
+  font-weight: 600;
+}
+.tut-more[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* ▶ "Abrir no Windows" no topo de um tutorial do Windows. */
+.tut-open-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}

@@ -1,0 +1,439 @@
+{
+  "_leia": "Para cada fonte, frases que a página oficial deve conter. npm run check-sources busca a página e falha se uma frase sumir ou se a citação estiver errada. Páginas que o verificador não consegue ler (bloqueio de robô, conteúdo montado por JavaScript) aparecem como \"não verificável\" e continuam dependendo da conferência humana registrada em verifiedAt.",
+  "nvidiaPowerMode": [
+    "Power management mode",
+    "Prefer maximum performance",
+    "GeForce 9 series and later",
+    "Adaptive"
+  ],
+  "nvidiaReflex": [
+    "NVIDIA Reflex Low Latency",
+    "GTX 900"
+  ],
+  "nvidiaRebar": [
+    "System Information",
+    "Resizable BAR"
+  ],
+  "nvidiaDrivers": [
+    "Manual Driver Search"
+  ],
+  "amdChipsetInstall": [
+    "product selector",
+    "AMD Chipset Software",
+    "Programs and Features"
+  ],
+  "amdAntiLag": [
+    "HYPR-RX",
+    "Game Profiles",
+    "RX 400 Series",
+    "Anti-Lag 2",
+    "Counter-Strike 2"
+  ],
+  "amdSam": [
+    "500 series motherboard",
+    "latest BIOS update"
+  ],
+  "amdExpo": [
+    "will void any applicable AMD product warranty",
+    "AMD EXPO"
+  ],
+  "amdRyzenMaster": [
+    "Curve Optimizer",
+    "invalidates the AMD product warranty",
+    "not compatible with Precision Boost Overdrive"
+  ],
+  "amdDrivers": [
+    "Auto-Detect and Install Driver Updates"
+  ],
+  "intelXtu": [
+    "unlocked processors"
+  ],
+  "intelXtuWarranty": [
+    "may void any product warranties"
+  ],
+  "intelVmin": [
+    "0x12F",
+    "Intel Default Settings"
+  ],
+  "intelXmp": [
+    "Reselecting the default profile"
+  ],
+  "intelRebar": [
+    "Above 4G Decoding",
+    "Re-Size BAR Support"
+  ],
+  "intelDrivers": [
+    "Automatically update your drivers and software"
+  ],
+  "msChkdsk": [
+    "Run as administrator",
+    "Interrupting"
+  ],
+  "msFsutil": [
+    "disabledeletenotify"
+  ],
+  "msPowercfg": [
+    "/setacvalueindex",
+    "/setactive",
+    "aliases"
+  ],
+  "msPowerPlans": [
+    "Balanced (recommended)",
+    "Power Saver",
+    "SCHEME_BALANCED",
+    "SCHEME_MIN (High Performance)",
+    "Increases performance at the cost of high energy consumption",
+    "Low latency apps and app code that is sensitive to processor performance changes"
+  ],
+  "msSettingsRefWin11": [
+    "AutoGameModeEnabled",
+    "HKCU\\Software\\Microsoft\\GameBar",
+    "Key associated with toggle Gaming -> Game Mode -> Game Mode."
+  ],
+  "msClearRecycleBin": [
+    "deletes the content of the current user's recycle bin",
+    "This action is like using Windows Empty Recycle Bin",
+    "Clear-RecycleBin -Force"
+  ],
+  "msShellSpecialFolders": [
+    "ssfBITBUCKET",
+    "Virtual folder that contains the objects in the user's Recycle Bin"
+  ],
+  "msCheckpointComputer": [
+    "24 hours",
+    "MODIFY_SETTINGS"
+  ],
+  "msGetPhysicalDisk": [
+    "HealthStatus",
+    "Unhealthy"
+  ],
+  "msStartup": [
+    "Startup apps",
+    "Disable"
+  ],
+  "msStorageSense": [
+    "Storage Sense",
+    "Temporary files",
+    "automatically free up drive space",
+    "temporary files and items in your Recycle Bin",
+    "low on disk space"
+  ],
+  "msFirewall": [
+    "Microsoft Defender Firewall",
+    "Domain network"
+  ],
+  "msWindowsSecurity": [
+    "Real-time protection",
+    "Manage settings"
+  ],
+  "msUacSettings": [
+    "Change User Account Control settings",
+    "Never notify"
+  ],
+  "msWindowsBackup": [
+    "Windows Backup",
+    "OneDrive"
+  ],
+  "msWin10Eol": [
+    "Extended Security Updates"
+  ],
+  "msWin10Esu": [
+    "Enroll now"
+  ],
+  "msGameMode": [
+    "Game Mode"
+  ],
+  "asusExpoFaq": [
+    "Ai Tweaker",
+    "EXPO"
+  ],
+  "asusResizeBarFaq": [
+    "Resize BAR"
+  ],
+  "asusEzFlash3": [
+    "EZ Flash 3"
+  ],
+  "_bloqueiaRobo": [
+    "epicFortniteSpecs",
+    "epicFortniteTpm",
+    "fortniteAntiCheat",
+    "epicFortniteNews",
+    "fivemRequirements"
+  ],
+  "msAnimationInfo": [
+    "If this member is nonzero, minimize and restore animation is enabled"
+  ],
+  "msSystemInformation": [
+    "Provides information about the current system environment",
+    "Gets a value indicating whether window minimize and restore animation is enabled",
+    "Gets a value indicating whether the smooth-scrolling effect for list boxes is enabled"
+  ],
+  "msAllowGameDVR": [
+    "Windows Game Recording and Broadcasting",
+    "The policy is only enforced in Windows 10 for desktop"
+  ],
+  "msPerfTips": [
+    "Windows 11 visual effects can use system resources",
+    "Adjust for best performance",
+    "Adjust the appearance and performance of Windows",
+    "Disable startup apps",
+    "Background app permissions",
+    "Task Manager",
+    "restart your PC",
+    "Windows Updates often include fixes and performance improvements",
+    "Apps that run at startup can slow boot time",
+    "If power usage is not a concern, selecting Best performance can help the CPU run at higher performance when needed"
+  ],
+  "nvidiaReflexGames": {
+    "present": [
+      "Counter-Strike 2",
+      "Fortnite",
+      "Valorant",
+      "Call of Duty: Warzone",
+      "Grand Theft Auto V"
+    ],
+    "absent": [
+      "ARC Raiders"
+    ]
+  },
+  "riotValorantSpecs": [
+    "Build 19041+",
+    "TPM 2.0 and UEFI Secure Boot",
+    "does not support cloud gaming",
+    "RAM 4GB"
+  ],
+  "activisionTpm": [
+    "Both TPM 2.0 and Secure Boot are required to play",
+    "Windows 10 (version 22H2 or later)",
+    "Dual boot",
+    "GPT"
+  ],
+  "activisionWarzoneSpecs": [
+    "116 GB",
+    "TPM 2.0 and Secure Boot are required to play Call of Duty: Warzone"
+  ],
+  "steamCs2": [
+    "Memory: 8 GB RAM",
+    "85 GB available space",
+    "DirectX"
+  ],
+  "steamArcRaiders": [
+    "Memory: 12 GB RAM",
+    "Memory: 16 GB RAM",
+    "DirectX: Version 12"
+  ],
+  "steamGtaV": [
+    "Memory: 4 GB RAM",
+    "Memory: 8 GB RAM",
+    "125 GB available space"
+  ],
+  "fivemRequirements": [
+    "must meet the minimum requirements of Grand Theft Auto V Legacy",
+    "RAM: 8GB",
+    "RAM: 16GB",
+    "HDD: 4GB",
+    "HDD: 10GB",
+    "May not work with some older AMD laptop GPUs"
+  ],
+  "epicFortniteSpecs": [
+    "Memory: 16 GB RAM",
+    "Memory: 8 GB RAM",
+    "NVMe Solid State Drive",
+    "Windows 10, Version 22H2",
+    "disabling background applications"
+  ],
+  "msCpuUtilization": [
+    "instantaneous",
+    "Processor Frequency",
+    "% of Maximum Frequency",
+    "Processor Performance"
+  ],
+  "msGpuTaskManager": [
+    "VidSch and VidMm",
+    "WDDM version 2.0 or above",
+    "busiest engine",
+    "currently consumed across all processes"
+  ],
+  "msWin32Fan": [
+    "Currently requested fan speed",
+    "CIM_Tachometer",
+    "VariableSpeed"
+  ],
+  "msStorageReliability": [
+    "The current temperature of the storage device in degrees Celsius",
+    "should be obtained from the storage device whenever needed"
+  ],
+  "msWin32OperatingSystem": [
+    "physical memory currently unused and available",
+    "Total amount, in kilobytes, of physical memory available to the operating system"
+  ],
+  "nvidiaSmi": [
+    "Percent of time over the past sample period during which one or more kernels was executing on the GPU",
+    "fan speed that the device's fan is currently intended to run at",
+    "This value may exceed 100% in certain cases",
+    "Many parts do not report fan speeds",
+    "The current average temperature of the GPU",
+    "The last measured power draw for the entire board, in watts",
+    "SW Thermal Slowdown",
+    "SW Power Cap"
+  ],
+  "riotValorantPatchNotes": [
+    "VALORANT Patch Notes"
+  ],
+  "activisionCodPatchNotes": [
+    "Warzone Season",
+    "Patch Notes"
+  ],
+  "steamNewsCs2": [
+    "Counter-Strike 2"
+  ],
+  "steamNewsArcRaiders": [
+    "ARC Raiders"
+  ],
+  "steamNewsGtaV": [
+    "Grand Theft Auto V"
+  ],
+  "cfxReleaseNotes": [
+    "Release Notes"
+  ],
+  "steamNewsApiDocs": [
+    "GetNewsForApp",
+    "AppID to retrieve news for",
+    "Comma-seperated list of feed names to return news for"
+  ],
+  "steamWebApiTerms": [
+    "one hundred thousand (100,000) calls",
+    "Steam Web API Terms of Use"
+  ],
+  "riotTerms": [
+    "automation programs"
+  ],
+  "epicFortniteNews": [
+    "Fortnite"
+  ],
+  "msWingetUpgrade": [
+    "simply use upgrade without any arguments",
+    "Some applications do not provide a version",
+    "--include-unknown",
+    "--disable-interactivity",
+    "Limits the upgrade to the ID of the application",
+    "Uses the exact string in the query"
+  ],
+  "msWingetSource": [
+    "The Microsoft Store catalog",
+    "The WinGet Community Repository for applications",
+    "Source agreements are required to be accepted before use",
+    "Only use secure, trusted sources"
+  ],
+  "msWuaSearch": [
+    "Performs a synchronous search for updates",
+    "IsInstalled = 0 and IsHidden = 0",
+    "Finds updates of a specific type"
+  ],
+  "msWuaDriverUpdate": [
+    "DriverVerDate",
+    "DriverManufacturer",
+    "DriverClass"
+  ],
+  "msWuSettings": [
+    "Do not include drivers with Windows Updates",
+    "ExcludeWUDriversInQualityUpdate",
+    "NoAutoUpdate",
+    "UseWUServer"
+  ],
+  "msLaunchSettings": [
+    "ms-settings:windowsupdate",
+    "ms-settings:gaming-gamemode",
+    "ms-settings:gaming-gamedvr",
+    "ms-settings:gaming-gamebar",
+    "ms-settings:startupapps",
+    "ms-settings:storagesense",
+    "ms-settings:powersleep",
+    "ms-settings:display-advancedgraphics",
+    "ms-settings:mousetouchpad",
+    "ms-settings:windowsdefender"
+  ],
+  "msWindowsUpdateFaq": [
+    "Check for updates",
+    "Windows Update"
+  ],
+  "msWin32QuickFix": [
+    "small system-wide update"
+  ],
+  "msRegistryAdvanced": [
+    "Serious problems might occur if you modify the registry incorrectly",
+    "These problems might require that you reinstall the operating system",
+    "Microsoft cannot guarantee that these problems can be solved",
+    "use the Windows user interface to change your system settings",
+    "export the keys in the registry that you plan to edit"
+  ],
+  "msMemoryPageLists": [
+    "value in Windows is normal",
+    "a good thing",
+    "standby (still associated with a process but not included in the working set)",
+    "The memory manager starts using the standby page list",
+    "If available memory is low for a considerable length of time",
+    "shows all the pages in the zero, free and standby lists"
+  ],
+  "msReliabilityMonitor": [
+    "Reliability Monitor is part of the Windows Reliability and Performance Monitor snap-in",
+    "perfmon /rel"
+  ],
+  "intelTemperature": [
+    "Tjunction max is the maximum thermal junction temperature that a processor will allow",
+    "it will reduce power to maintain a safe temperature level",
+    "it will automatically shut down to prevent permanent damage",
+    "In sustained workloads"
+  ],
+  "nvidiaGpuSpecs": [
+    "Maximum GPU Temperature"
+  ],
+  "msUsbSelectiveSuspend": [
+    "powercfg /SETACVALUEINDEX SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0",
+    "USB selective suspend setting",
+    "By default, USB selective suspend is disabled"
+  ],
+  "msSystemParametersInfo": [
+    "Sets the two mouse threshold values and the mouse acceleration",
+    "Retrieves the two mouse threshold values and the mouse acceleration",
+    "Writes the new system-wide parameter setting to the user profile"
+  ],
+  "msMouseEvent": [
+    "the mouse acceleration level is not zero, the operating system doubles the distance",
+    "Mouse speed can range from 1 (slowest) to 20 (fastest)"
+  ],
+  "msRawInput": [
+    "The raw input API provides a stable and robust way for applications to accept raw input from any HID, including the keyboard and mouse"
+  ],
+  "msHagsBlog": [
+    "user opt-in, but off by default option",
+    "WDDMv2.7 driver",
+    "We do not expect customers to experience performance regressions"
+  ],
+  "msFullscreenOptimizations": [
+    "Right Click on the Executable File (.exe) and Select Properties",
+    "performance regression or input lag"
+  ],
+  "msIotServices": [
+    "Connected User Experiences and Telemetry",
+    "OK to disable",
+    "Don't disable",
+    "Xbox Live Auth Manager",
+    "Xbox Accessory Management Service",
+    "Should be disabled"
+  ],
+  "msSetService": [
+    "requires elevated permissions",
+    "The service is disabled and cannot be started by a user or application",
+    "StartupType"
+  ],
+  "msStopService": [
+    "Forces the cmdlet to stop a service even if that service has dependent services"
+  ],
+  "msUac": [
+    "must prompt the end user for consent",
+    "Publisher verified (signed)",
+    "Publisher not verified (unsigned)",
+    "Yellow background"
+  ]
+}

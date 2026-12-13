@@ -1,0 +1,432 @@
+/* ───────── Objetivo e nível ───────── */
+.choice-set {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.choice-set legend {
+  padding: 0;
+}
+.choice-set legend h3 {
+  margin: 0 0 6px;
+}
+.choice-help {
+  margin-bottom: 16px;
+  color: var(--text-2);
+  max-width: 78ch;
+}
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.levels-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.choice {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px 14px 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.choice:hover {
+  border-color: var(--text-3);
+}
+.choice[data-selected='true'] {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.choice input {
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  margin: 0;
+}
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--accent-hi);
+  outline-offset: 2px;
+}
+.choice-title {
+  font-weight: 600;
+}
+.choice-tag {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+.choice-desc {
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+/* ───────── Recomendações ───────── */
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.count {
+  display: grid;
+  gap: 4px;
+  padding: 18px 18px 16px;
+  border-left: 1px solid var(--line);
+}
+.count:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.count strong {
+  font-family: var(--font);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+.count span {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text-3);
+}
+/* Números em branco; a cor vira só um ponto discreto antes do rótulo (o número não grita). */
+.count[data-tone] span::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  vertical-align: 0.12em;
+  background: var(--text-3);
+}
+.count[data-tone='accent'] span::before {
+  background: var(--accent);
+}
+.count[data-tone='warn'] span::before {
+  background: var(--warn);
+}
+.count[data-tone='ok'] span::before {
+  background: var(--ok);
+}
+
+.cat-title {
+  font-size: 24px;
+}
+.cat-intro {
+  margin-top: 6px;
+  color: var(--text-2);
+  max-width: 64ch;
+}
+
+.rec {
+  padding: 0;
+}
+.rec.card[data-category] {
+  padding: 0;
+}
+.rec > details > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  color: var(--text);
+}
+.rec > details > summary::-webkit-details-marker {
+  display: none;
+}
+.rec > details[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+.rec-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+.rec-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.rec-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.rec-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text-3);
+}
+.rec-tags span {
+  padding: 0 12px;
+  border-left: 1px solid var(--line-strong);
+}
+.rec-tags span:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.rec-tags [data-tone='warn'] {
+  color: var(--warn);
+}
+.rec-tags [data-tone='ok'] {
+  color: var(--ok);
+}
+.rec-head .btn {
+  flex: none;
+}
+/* Etiquetas lado a lado (janela do ▶ e relatório). */
+.rec-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.rec-component {
+  font-size: 14px;
+  color: var(--text-2);
+}
+.rec-body {
+  padding: 8px 22px 22px;
+  display: grid;
+  gap: 18px;
+}
+.rec-seven {
+  margin: 0;
+  display: grid;
+}
+.rec-field {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) 1fr;
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.rec-field:first-child {
+  border-top: 0;
+}
+.rec-field dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+.rec-field dd {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.55;
+}
+.rec-block h4 {
+  font-size: 14px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+.rec-evidence,
+.rec-compat,
+.rec-items,
+.rec-sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.rec-evidence li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 14px;
+}
+.rec-evidence li > span:first-child {
+  color: var(--text-3);
+  min-width: 220px;
+}
+.rec-compat li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  font-size: 14px;
+}
+.rec-compat li span:last-child {
+  display: grid;
+  gap: 2px;
+}
+.rec-compat em {
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.compat-mark {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg-3);
+}
+.rec-compat li[data-result='pass'] .compat-mark {
+  background: var(--ok-dim);
+  color: var(--ok);
+}
+.rec-compat li[data-result='fail'] .compat-mark {
+  background: var(--danger-dim);
+  color: var(--danger);
+}
+.rec-compat li[data-result='unknown'] .compat-mark {
+  background: var(--warn-dim);
+  color: var(--warn);
+}
+.rec-items li {
+  display: grid;
+  gap: 1px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg-1);
+  font-size: 14px;
+}
+.rec-items li span {
+  font-size: 12.5px;
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+.rec-items li[data-protected='true'] {
+  opacity: 0.7;
+  border-style: dashed;
+}
+.rec-note {
+  padding: 12px 14px;
+  border-radius: var(--r-m);
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 14px;
+}
+.rec-sources li {
+  font-size: 14px;
+}
+.limit-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.limit-list li {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.limit-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.limit-list span {
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+
+.dash-rec {
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 1000px) {
+  .summary-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .count,
+  .count:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .choice-grid,
+  .levels-grid {
+    grid-template-columns: 1fr;
+  }
+  .rec-field {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cabeçalho de categoria com o ▶ de "executar todas" ao lado. */
+.cat-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.cat-head > div {
+  min-width: 0;
+  flex: 1 1 360px;
+}
+
+
+/* ───────── Aba Input lag: uma linha por ajuste (o que é, em que estado está, o que fazer) ───────── */
+.il-list {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.il-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 28px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.il-main {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.il-main h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.il-blurb {
+  margin: 0;
+  color: var(--text-2);
+  max-width: 62ch;
+}
+.il-state {
+  margin: 2px 0 0;
+  color: var(--text);
+}
+.il-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+}
+.il-profile {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .il-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .il-actions {
+    justify-content: flex-start;
+    max-width: none;
+  }
+}

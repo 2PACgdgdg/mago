@@ -1,0 +1,24 @@
+# Confere cada envio num Windows limpo do GitHub: tipos e testes unitários (os mesmos de `npm test`).
+# Os testes de integração e de ponta a ponta leem o PC de verdade e rodam na máquina de quem desenvolve.
+name: testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test

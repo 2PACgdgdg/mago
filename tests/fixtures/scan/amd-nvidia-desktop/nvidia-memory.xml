@@ -1,0 +1,15 @@
+<nvidia_smi_log>
+<gpu id="00000000:01:00.0">
+<fb_memory_usage>
+			<total>8151 MiB</total>
+			<reserved>256 MiB</reserved>
+			<used>4195 MiB</used>
+			<free>3701 MiB</free>
+		</fb_memory_usage>
+<bar1_memory_usage>
+			<total>8192 MiB</total>
+			<used>8163 MiB</used>
+			<free>29 MiB</free>
+		</bar1_memory_usage>
+</gpu>
+</nvidia_smi_log>
