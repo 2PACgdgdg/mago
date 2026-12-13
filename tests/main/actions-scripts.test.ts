@@ -313,7 +313,8 @@ describe.skipIf(!onWindows)('-DryRun: mostra o comando exato e NÃO altera o Win
     const before = runScript('action-restore-point.ps1', ['-Mode', 'check']).state;
     const r = runScript('action-restore-point.ps1', ['-Mode', 'apply', '-DryRun']);
     expect(r.commands).toEqual(isClientWindows ? ['Checkpoint-Computer -Description "Mago - antes de otimizar" -RestorePointType MODIFY_SETTINGS'] : []);
-    expect(r.created).toBe(false);
+    // no servidor o script recusa antes e nem informa "created": o que importa é que nenhum ponto foi criado
+    expect(r.created === true).toBe(false);
     expect(runScript('action-restore-point.ps1', ['-Mode', 'check']).state).toEqual(before);
   });
 });
