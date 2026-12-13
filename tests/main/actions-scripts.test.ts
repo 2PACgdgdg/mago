@@ -26,6 +26,13 @@ const actionScripts = allScripts.filter((f) => f.startsWith('action-'));
 // Os scripts de monitoramento (Fase 8) leem sem parar, mas valem as mesmas regras de somente leitura dos de coleta.
 const collectScripts = allScripts.filter((f) => f.startsWith('collect-') || f.startsWith('monitor-'));
 const onWindows = process.platform === 'win32';
+/**
+ * Windows de desktop (ProductType 1) ou servidor (2/3), lido por fora do script. Ponto de restauração só existe no desktop: num
+ * Windows Server (como as máquinas do GitHub Actions) o script diz isClientOs=false e não oferece o comando.
+ */
+const isClientWindows = onWindows
+  ? execFileSync(powershellPath(), ['-NoProfile', '-NonInteractive', '-Command', '(Get-CimInstance Win32_OperatingSystem).ProductType'], { encoding: 'utf8', windowsHide: true }).trim() === '1'
+  : false;
 const src = (file: string) => readFileSync(path.join(scriptsDir, file), 'utf8');
 /** Código sem os comentários (linhas que começam com #). */
 const code = (file: string) =>
@@ -225,7 +232,7 @@ describe.skipIf(!onWindows)('leitura real deste computador (somente leitura)', (
     const r = runScript('action-restore-point.ps1', ['-Mode', 'check']);
     expect(r.ok).toBe(true);
     expect(typeof r.isElevated).toBe('boolean');
-    expect(r.state?.['isClientOs']).toBe(true);
+    expect(r.state?.['isClientOs']).toBe(isClientWindows);
   });
 });
 
@@ -305,7 +312,7 @@ describe.skipIf(!onWindows)('-DryRun: mostra o comando exato e NÃO altera o Win
   it('ponto de restauração: o comando é o documentado e nenhum ponto é criado', () => {
     const before = runScript('action-restore-point.ps1', ['-Mode', 'check']).state;
     const r = runScript('action-restore-point.ps1', ['-Mode', 'apply', '-DryRun']);
-    expect(r.commands).toEqual(['Checkpoint-Computer -Description "Mago - antes de otimizar" -RestorePointType MODIFY_SETTINGS']);
+    expect(r.commands).toEqual(isClientWindows ? ['Checkpoint-Computer -Description "Mago - antes de otimizar" -RestorePointType MODIFY_SETTINGS'] : []);
     expect(r.created).toBe(false);
     expect(runScript('action-restore-point.ps1', ['-Mode', 'check']).state).toEqual(before);
   });
